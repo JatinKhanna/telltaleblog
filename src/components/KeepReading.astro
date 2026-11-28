@@ -1,0 +1,71 @@
+---
+// Two related posts: same topic first, then newest.
+import Thumb from './Thumb.astro';
+import { getAllPosts } from '../lib/posts';
+
+interface Props {
+  currentHref: string;
+  topic: string;
+}
+
+const { currentHref, topic } = Astro.props;
+const others = (await getAllPosts()).filter((p) => p.href !== currentHref);
+const picks = [...others.filter((p) => p.topic === topic), ...others.filter((p) => p.topic !== topic)].slice(0, 2);
+---
+
+{
+  picks.length > 0 && (
+    <section class="keep" aria-labelledby="keep-reading">
+      <h2 id="keep-reading">Keep reading</h2>
+      {picks.map((p) => (
+        <a class="item" href={p.href}>
+          <Thumb src={p.thumbnail} width={112} />
+          <span class="text">
+            <b>{p.title}</b>
+            <span class="kind">{p.kind}</span>
+          </span>
+        </a>
+      ))}
+    </section>
+  )
+}
+
+<style>
+  .keep {
+    padding: 40px 0 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h2 {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  b {
+    font-weight: var(--heading-weight);
+    font-stretch: var(--heading-stretch);
+    letter-spacing: var(--heading-tracking);
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .item:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .kind {
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>

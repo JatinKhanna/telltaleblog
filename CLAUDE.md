@@ -1,0 +1,39 @@
+# Glance Time — project rules
+
+Personal blog by Jatin Khanna about in-vehicle UX, design systems and living with vehicles in India.
+"Glance Time" is a working name. Keep it in ONE place (`src/site.config.ts`) so it can change.
+
+Read `docs/BRIEF.md` before starting any task. The visual reference is in `docs/design/`
+(`home.dc.html`, `essay.dc.html`, `note.dc.html`). Those files use a design-tool template
+syntax (`{{ }}`, `<sc-for>`, `<sc-if>`, `<x-dc>`): copy their layout, spacing, type and colours,
+not their syntax. Their layout and spacing still apply, but the colours and fonts have since
+changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth for both.
+
+## Stack
+
+- Astro (latest stable), static output, TypeScript strict.
+- Content in Markdown/MDX via Astro content collections: `src/content/essays/`, `src/content/notes/`.
+- Plain CSS with custom properties in `src/styles/tokens.css`. No Tailwind, no UI library.
+- Fonts self-hosted with @fontsource-variable, Latin subset only: Archivo (headings at 120% width,
+  UI text, and small labels at 87% width) and Lora (reading text). No monospace font.
+- Integrations: @astrojs/mdx, @astrojs/rss, @astrojs/sitemap. Add nothing else without asking.
+- Deploy target: Vercel (static).
+
+## Rules
+
+- Ship zero JavaScript by default. Only three things may run client-side, each a small inline
+  script or island: the theme toggle, the essay reading-progress bar, and the Essays/Notes filter.
+- Every page must work at 360px wide with no horizontal scroll.
+- Accessibility: real `<a>`, `<button>`, `<label>`; visible focus styles; text contrast at least
+  4.5:1 in both themes; respect `prefers-reduced-motion`; icon-only buttons get `aria-label`.
+- Never invent content. Sample posts use bracketed placeholders like `[Opening paragraph]`.
+- No emoji, gradients, drop shadows or rounded corners (radius is 0 everywhere).
+- Keep components small and in `src/components/`. One layout: `src/layouts/Base.astro`.
+- Run `npm run build` after every change and fix all errors and warnings before saying you're done.
+- Don't commit or push unless asked.
+
+## Commands
+
+- `npm run dev` — local server
+- `npm run build` — production build (must pass)
+- `npm run preview` — serve the build

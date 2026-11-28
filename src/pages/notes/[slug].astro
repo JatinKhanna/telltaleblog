@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getNotes, getAllPosts, countWords, readingMinutes, formatDate, type Note } from '../../lib/posts';
+import { site } from '../../site.config';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  for (const note of notes) {
+    const words = countWords(note.body);
+    if (words > site.noteWordLimit) {
+      console.warn(
+        `\x1b[33m[notes] ${note.filePath ?? note.id} has ${words} words (notes stay under ${site.noteWordLimit}). Consider making it an essay.\x1b[0m`,
+      );
+    }
+  }
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+const { title, dek, date, image, imageAlt, caption, related } = note.data;
+const { Content } = await render(note);
+const minutes = readingMinutes(note.body);
+
+// Older/newer across all writing, essays included.
+const all = await getAllPosts();
+const index = all.findIndex((p) => p.href === `/notes/${note.id}/`);
+const newer = index > 0 ? all[index - 1] : undefined;
+const older = index >= 0 ? all[index + 1] : undefined;
+const firstName = site.author.split(' ')[0];
+---
+
+<Base title={title} description={dek} image={note.data.thumbnail ?? image} type="article" published={date}>
+  <div class="column">
+    <article class="note">
+      <p class="meta">
+        <span class="kind-note">Note</span> · {minutes} min read · <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </p>
+      <h1>{title}</h1>
+      <div class="prose">
+        <Content />
+        {
+          image && (
+            <figure>
+              <Image src={image} alt={imageAlt ?? ''} width={1360} />
+              {caption && <figcaption>{caption}</figcaption>}
+            </figure>
+          )
+        }
+      </div>
+      <p class="signoff">
+        — {firstName}
+        {
+          related && (
+            <>
+              {' · Related: '}
+              <a href={related.url}>{related.label} ↗</a>
+            </>
+          )
+        }
+      </p>
+    </article>
+
+    {
+      (older || newer) && (
+        <nav class="pager" aria-label="More writing">
+          {older ? (
+            <a href={older.href}>
+              <span class="dir">← Older</span>
+              <b>{older.title}</b>
+            </a>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <a class="newer" href={newer.href}>
+              <span class="dir">Newer →</span>
+              <b>{newer.title}</b>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .column {
+    max-width: calc(var(--reading-width) + 48px);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .note {
+    padding: 56px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .meta {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+  .prose {
+    padding-top: 6px;
+    gap: 18px;
+  }
+  .signoff {
+    margin: 0;
+    padding-top: 4px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .signoff a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pager {
+    padding: 20px 0 48px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 16px;
+  }
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pager .newer {
+    text-align: right;
+  }
+  .dir {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pager b {
+    font-weight: var(--heading-weight);
+    font-stretch: var(--heading-stretch);
+    letter-spacing: var(--heading-tracking);
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .pager a:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  @media (max-width: 760px) {
+    .column {
+      padding: 0 var(--gutter);
+    }
+    h1 {
+      font-size: 28px;
+    }
+    .pager .newer {
+      text-align: left;
+    }
+  }
+</style>

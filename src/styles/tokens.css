@@ -1,0 +1,87 @@
+/* Design tokens. Light is the default; dark applies with [data-theme="dark"] on <html>.
+   Without a saved choice (or without JavaScript), dark follows prefers-color-scheme.
+
+   Palette: orange #FB4F03, yellow #FBCB03, red #FB0333, with their tints/shades, and the
+   grey ramp #EDEFF0 → #191B1C. Text colours use the steps that pass 4.5:1:
+   - --link is the darker orange in light (#C53C02, 5.2:1) because #FB4F03 is only 3.4:1 on white.
+   - --accent (#FB4F03) is for shapes only: logo arc, progress fill, quote rule, focus ring (≥3:1).
+   - --note is red, used for the "Note" label. Yellow is the text-selection highlight. */
+
+:root {
+  --bg: #ffffff;
+  --ink: #191b1c;
+  --body: #383b3d;
+  --prose: #191b1c;
+  --muted: #595f61;
+  --line: #c2c9cc;
+  --track: #c2c9cc;
+  --card: #edeff0;
+  --link: #c53c02;
+  --accent: #fb4f03;
+  --note: #bd0224;
+  --highlight: #fbcb03;
+  --on-highlight: #191b1c;
+
+  /* Type: Archivo (headings, UI, labels) + Lora (reading text). */
+  --font-ui: 'Archivo Variable', 'Archivo', -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora Variable', 'Lora', Georgia, serif;
+  --font-label: var(--font-ui);
+
+  --heading-stretch: 120%;
+  --heading-weight: 500;
+  --heading-tracking: -0.035em;
+  --label-stretch: 87%;
+  --label-tracking: 0.01em;
+  --prose-size: 16px;
+  --prose-leading: 1.6;
+  --dek-size: 18px;
+
+  --reading-width: 680px;
+  --page-width: 1080px;
+  --gutter: 32px;
+  --radius: 0;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #191b1c;
+  --ink: #edeff0;
+  --body: #c2c9cc;
+  --prose: #c2c9cc;
+  --muted: #9ba3a8;
+  --line: #383b3d;
+  --track: #595f61;
+  --card: #232628; /* one step between #191B1C and #383B3D, so muted text still passes on cards */
+  --link: #ff9a7b;
+  --accent: #fb4f03;
+  --note: #ff7a76;
+  --highlight: #fbcb03;
+  --on-highlight: #191b1c;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #191b1c;
+    --ink: #edeff0;
+    --body: #c2c9cc;
+    --prose: #c2c9cc;
+    --muted: #9ba3a8;
+    --line: #383b3d;
+    --track: #595f61;
+    --card: #232628;
+    --link: #ff9a7b;
+    --accent: #fb4f03;
+    --note: #ff7a76;
+    --highlight: #fbcb03;
+    --on-highlight: #191b1c;
+    color-scheme: dark;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+  }
+}

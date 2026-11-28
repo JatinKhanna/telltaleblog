@@ -1,0 +1,67 @@
+---
+import LogoMark from './LogoMark.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../site.config';
+
+const isHome = Astro.url.pathname === '/';
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <LogoMark />
+      <b>{site.name}</b>
+    </a>
+    <nav class="nav label" aria-label="Main">
+      <a href="/" aria-current={isHome ? 'page' : undefined}>Writing</a>
+      <a class="hide-sm" href="/#about">About</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand b {
+    font-weight: 700;
+    font-stretch: var(--heading-stretch);
+    letter-spacing: var(--heading-tracking);
+    font-size: 20px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+  }
+  .nav a {
+    color: var(--muted);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  .nav a:hover {
+    color: var(--link);
+  }
+  @media (max-width: 760px) {
+    .hide-sm {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+// MDX: <Method setup="" sample="" counts="" limits="" />
+// Put a "## How I measured it" heading above it in the post so it shows in Contents.
+interface Props {
+  setup?: string;
+  sample?: string;
+  counts?: string;
+  limits?: string;
+}
+
+const { setup, sample, counts, limits } = Astro.props;
+const rows = [
+  ['Setup', setup],
+  ['Sample', sample],
+  ['What counts', counts],
+  ['Limits', limits],
+].filter((r): r is [string, string] => Boolean(r[1]));
+---
+
+<dl class="method">
+  {
+    rows.map(([label, value]) => (
+      <>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </>
+    ))
+  }
+</dl>
+
+<style>
+  .method {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 20px;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+  }
+</style>

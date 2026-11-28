@@ -1,0 +1,157 @@
+---
+// Essay reading progress. Desktop: vertical rail beside the column. Under 900px: a bar at the top.
+// The mobile bar goes in Base's "top" slot; the rail goes inside the reading column.
+interface Props {
+  variant: 'rail' | 'bar';
+  target: string; // id of the article element to measure
+}
+
+const { variant, target } = Astro.props;
+---
+
+{
+  variant === 'bar' ? (
+    <div
+      class="progress-bar"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      data-progress
+    >
+      <div class="fill" data-progress-fill />
+    </div>
+  ) : (
+    <div class="rail">
+      <div
+        class="rail-inner"
+        role="progressbar"
+        aria-label="Reading progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-progress
+      >
+        <div class="track">
+          <div class="fill" data-progress-fill />
+        </div>
+        <span class="pct label" data-progress-label>
+          0%
+        </span>
+      </div>
+      <script is:inline define:vars={{ target }}>
+        // The rail sits before the article in the page, so wait for the article to exist.
+        function initProgress() {
+          var article = document.getElementById(target);
+          if (!article) return;
+          var bars = document.querySelectorAll('[data-progress]');
+          var ticking = false;
+          var last = -1;
+
+          function measure() {
+            ticking = false;
+            var r = article.getBoundingClientRect();
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            // 0 until the article's top reaches the top of the screen,
+            // 1 once its end has scrolled up to 85% of the screen height.
+            var total = r.height - vh * 0.85;
+            var read = -r.top;
+            var pct = total > 0 ? read / total : r.bottom <= vh ? 1 : 0;
+            pct = Math.min(1, Math.max(0, pct));
+            var whole = Math.round(pct * 100);
+            if (whole === last) return;
+            last = whole;
+            bars.forEach(function (bar) {
+              bar.setAttribute('aria-valuenow', String(whole));
+              var fill = bar.querySelector('[data-progress-fill]');
+              if (fill) fill.style.setProperty('--p', pct.toFixed(3));
+              var label = bar.querySelector('[data-progress-label]');
+              if (label) label.textContent = whole + '%';
+            });
+          }
+
+          function onScroll() {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(measure);
+            }
+          }
+
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          measure();
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initProgress);
+        } else {
+          initProgress();
+        }
+      </script>
+    </div>
+  )
+}
+
+<style>
+  .fill {
+    background: var(--accent);
+    transition: transform 0.12s linear;
+  }
+
+  /* Desktop rail */
+  .rail {
+    position: absolute;
+    top: 56px;
+    bottom: 0;
+    left: -56px;
+    width: 40px;
+  }
+  .rail-inner {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .track {
+    position: relative;
+    width: 4px;
+    height: 280px;
+    background: var(--track);
+  }
+  .rail .fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: top;
+    transform: scaleY(var(--p, 0));
+  }
+  .pct {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Mobile bar */
+  .progress-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 4px;
+    background: var(--track);
+  }
+  .progress-bar .fill {
+    height: 4px;
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+
+  @media (max-width: 900px) {
+    .rail {
+      display: none;
+    }
+    .progress-bar {
+      display: block;
+    }
+  }
+</style>

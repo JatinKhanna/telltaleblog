@@ -1,0 +1,106 @@
+---
+// Self-hosted variable fonts, Latin subset only (the site is in English).
+// Archivo's file carries both the weight and width axes; Lora carries weight.
+import archivoNormal from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import archivoItalic from '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2?url';
+import loraNormal from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url';
+import loraItalic from '@fontsource-variable/lora/files/lora-latin-wght-italic.woff2?url';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Cover or thumbnail for sharing; falls back to /og-default.png. */
+  image?: ImageMetadata;
+  type?: 'website' | 'article';
+  published?: Date;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, image, type = 'website', published, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · by ${site.author}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const ogPath = image ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : '/og-default.png';
+const ogImage = new URL(ogPath, Astro.site);
+
+// The packages have no Latin-only stylesheets, so the faces are declared here.
+const latin =
+  'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const faces: [string, string, string, string, string?][] = [
+  ['Archivo Variable', 'normal', archivoNormal, '100 900', '62% 125%'],
+  ['Archivo Variable', 'italic', archivoItalic, '100 900', '62% 125%'],
+  ['Lora Variable', 'normal', loraNormal, '400 700'],
+  ['Lora Variable', 'italic', loraItalic, '400 700'],
+];
+const fontFaces = faces
+  .map(
+    ([family, style, url, weight, stretch]) =>
+      `@font-face{font-family:'${family}';font-style:${style};font-display:swap;font-weight:${weight};` +
+      (stretch ? `font-stretch:${stretch};` : '') +
+      `src:url(${url}) format('woff2-variations');unicode-range:${latin}}`,
+  )
+  .join('');
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivoNormal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={loraNormal} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content={site.author} />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191B1C" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {published && <meta property="article:author" content={site.author} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot name="top" />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

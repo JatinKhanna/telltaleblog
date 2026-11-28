@@ -1,0 +1,11 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 24 } = Astro.props;
+---
+
+<svg class="logo-mark" width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+  <path d="M3 15a8 8 0 0 1 16 0" stroke="var(--accent)" stroke-width="2.2"></path>
+  <path d="M11 15l4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+</svg>

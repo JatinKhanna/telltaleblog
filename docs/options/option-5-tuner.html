@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 5 tuner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  :root {
+    --bg: #FFFFFF; --ink: #191B1C; --body: #383B3D; --prose: #191B1C; --muted: #595F61;
+    --line: #C2C9CC; --track: #C2C9CC; --card: #EDEFF0; --link: #C53C02; --accent: #FB4F03; --note: #BD0224;
+    /* Tunable values (set by the controls). */
+    --hw-wdth: 115%; --hw-wght: 600; --h-track: -0.02em; --h1: 40px;
+    --r-size: 18px; --r-lh: 1.7; --r-wght: 400;
+    --m-fam: 'Space Mono', monospace; --m-size: 12px; --m-wdth: 100%; --m-track: 0; --m-case: none;
+  }
+  [data-theme="dark"] {
+    --bg: #191B1C; --ink: #EDEFF0; --body: #C2C9CC; --prose: #C2C9CC; --muted: #9BA3A8;
+    --line: #383B3D; --track: #595F61; --card: #232628; --link: #FF9A7B; --accent: #FB4F03; --note: #FF7A76;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; }
+  ::selection { background: #FBCB03; color: #191B1C; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .panel { position: static !important; height: auto !important; } }
+
+  /* Controls */
+  .panel { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; font-size: 13px; color: var(--muted); background: var(--bg); }
+  .panel h1 { margin: 0; font-size: 17px; color: var(--ink); }
+  .panel h2 { margin: 6px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+  .ctl { display: flex; flex-direction: column; gap: 4px; }
+  .ctl label { display: flex; justify-content: space-between; color: var(--body); }
+  .ctl output { font-variant-numeric: tabular-nums; color: var(--ink); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  select { height: 34px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; padding: 0 8px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btns button { height: 34px; padding: 0 10px; background: transparent; color: var(--body); border: 1px solid var(--line); font: inherit; cursor: pointer; }
+  .btns button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .out { font: 12px/1.6 'JetBrains Mono', monospace; color: var(--ink); background: var(--card); padding: 10px; white-space: pre-wrap; user-select: all; }
+
+  /* Previews */
+  .stage { padding: 24px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .label { font-size: 12px; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .06em; }
+  .frame { border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr) 375px; gap: 24px; align-items: start; }
+  @media (max-width: 1250px) { .row2 { grid-template-columns: 1fr; } .phone { max-width: 375px; } }
+
+  .H { font-family: 'Archivo', sans-serif; font-stretch: var(--hw-wdth); font-weight: var(--hw-wght); letter-spacing: var(--h-track); }
+  .R { font-family: 'Lora', Georgia, serif; font-size: var(--r-size); line-height: var(--r-lh); font-weight: var(--r-wght); }
+  .M { font-family: var(--m-fam); font-size: var(--m-size); font-stretch: var(--m-wdth); letter-spacing: var(--m-track); text-transform: var(--m-case); }
+  .U { font-family: 'Archivo', sans-serif; } /* small UI text: meta lines, buttons */
+
+  .site-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 20px; }
+  .brand b { font-weight: 700; }
+  .nav { display: flex; gap: 20px; color: var(--muted); }
+  .nav span:first-child { color: var(--ink); }
+  .toggle { width: 40px; height: 40px; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; }
+
+  .hero { padding: 40px 24px 24px; max-width: 760px; display: flex; flex-direction: column; gap: 14px; }
+  .hero h3 { margin: 0; font-size: calc(var(--h1) + 4px); line-height: 1.06; }
+  .hero p { margin: 0; color: var(--body); font-size: calc(var(--r-size) + 2px); line-height: 1.55; }
+  .hero a, .p a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .start { color: var(--muted); } .start a { color: var(--link); text-decoration: none; }
+  .filters { display: flex; gap: 6px; padding: 0 24px 14px; }
+  .filters span { height: 36px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--line); color: var(--muted); }
+  .filters span:first-child { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .list { padding: 0 24px 24px; }
+  .year { padding: 10px 0; border-bottom: 1px solid var(--ink); color: var(--muted); }
+  .entry { display: grid; grid-template-columns: 70px 140px minmax(0, 1fr) 110px; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .entry .d { color: var(--muted); }
+  .entry .t { aspect-ratio: 3/2; background: var(--card); }
+  .entry .tt { display: block; font-size: 20px; line-height: 1.25; }
+  .entry .dd { display: block; margin-top: 5px; font-size: 16px; line-height: 1.5; color: var(--body); }
+  .entry .mm { display: flex; justify-content: flex-end; gap: 10px; color: var(--muted); }
+  .ke { color: var(--link); } .kn { color: var(--note); }
+
+  .essay { max-width: 728px; margin: 0 auto; padding: 36px 24px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .meta { margin: 0; font-size: 14px; color: var(--muted); }
+  .essay h3 { margin: 0; font-size: var(--h1); line-height: 1.1; }
+  .dek { margin: 0; color: var(--body); font-size: calc(var(--r-size) + 2px) !important; line-height: 1.5 !important; }
+  .contents { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .p { margin: 0; color: var(--prose); }
+  .p sup { color: var(--link); font-size: 11px; }
+  .essay h4 { margin: 10px 0 0; font-size: calc(var(--h1) * 0.62); line-height: 1.2; }
+  .quote { margin: 4px 0; padding-left: 18px; border-left: 2px solid var(--accent); font-style: italic; color: var(--ink); font-size: calc(var(--r-size) + 2px) !important; line-height: 1.5 !important; }
+  .dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 16px; }
+  .dl dt { color: var(--muted); } .dl dd { margin: 0; }
+  .notes { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .signup { background: var(--card); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .signup .R { color: var(--body); font-size: calc(var(--r-size) - 1px); line-height: 1.55; }
+  .field { display: flex; }
+  .field span:first-child { flex: 1; height: 44px; border: 1px solid var(--ink); border-right: 0; display: flex; align-items: center; padding: 0 12px; color: var(--muted); background: var(--bg); }
+  .field span:last-child { height: 44px; padding: 0 16px; display: flex; align-items: center; background: var(--ink); color: var(--bg); }
+  .rail { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  .rail i { flex: 1; height: 4px; background: var(--track); position: relative; }
+  .rail i::after { content: ""; position: absolute; inset: 0 62% 0 0; background: var(--accent); }
+
+  .phone .site-top { padding: 14px 16px; }
+  .phone .brand { font-size: 18px; }
+  .phone .nav span:nth-child(2) { display: none; }
+  .phone .essay { padding: 28px 20px; }
+  .phone .essay h3 { font-size: calc(var(--h1) * 0.8); }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="panel" aria-label="Controls">
+    <h1>Option 5 tuner</h1>
+    <div class="ctl">
+      <span>Presets</span>
+      <div class="btns" id="presets"></div>
+    </div>
+
+    <h2>Headings · Archivo</h2>
+    <div class="ctl"><label for="hw">Width <output id="hw-o"></output></label><input id="hw" type="range" min="100" max="125" step="1"></div>
+    <div class="ctl"><label for="hg">Weight <output id="hg-o"></output></label><input id="hg" type="range" min="400" max="900" step="50"></div>
+    <div class="ctl"><label for="ht">Letter-spacing <output id="ht-o"></output></label><input id="ht" type="range" min="-0.04" max="0.01" step="0.005"></div>
+    <div class="ctl"><label for="h1">Essay title size <output id="h1-o"></output></label><input id="h1" type="range" min="30" max="48" step="1"></div>
+
+    <h2>Reading · Lora</h2>
+    <div class="ctl"><label for="rs">Size <output id="rs-o"></output></label><input id="rs" type="range" min="16" max="21" step="0.5"></div>
+    <div class="ctl"><label for="rl">Line height <output id="rl-o"></output></label><input id="rl" type="range" min="1.45" max="1.9" step="0.05"></div>
+    <div class="ctl"><label for="rg">Weight <output id="rg-o"></output></label><input id="rg" type="range" min="400" max="500" step="10"></div>
+
+    <h2>Labels</h2>
+    <div class="ctl">
+      <label for="mf">Font</label>
+      <select id="mf">
+        <option value="space">Space Mono</option>
+        <option value="space-caps">Space Mono, small caps style</option>
+        <option value="archivo-exp">Archivo Expanded, uppercase</option>
+        <option value="archivo-narrow">Archivo Narrow</option>
+        <option value="jetbrains">JetBrains Mono</option>
+      </select>
+    </div>
+
+    <h2>Theme</h2>
+    <div class="btns" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+    </div>
+
+    <h2>Current settings</h2>
+    <div class="out" id="out" aria-live="polite"></div>
+    <span>Copy this, or just tell me the preset name and any tweaks.</span>
+  </aside>
+
+  <main class="stage">
+    <section>
+      <p class="label">Home · desktop</p>
+      <div class="frame">
+        <div class="site-top">
+          <span class="brand H"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 15a8 8 0 0 1 16 0" stroke="var(--accent)" stroke-width="2.2"/><path d="M11 15l4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><b>Glance Time</b></span>
+          <span class="nav M"><span>Writing</span><span>About</span><span class="toggle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span></span>
+        </div>
+        <div class="hero">
+          <h3 class="H">Designing for people who should be looking at the road.</h3>
+          <p class="R">Essays and short notes on in-vehicle interfaces, the design systems behind them, and living with vehicles in India. By <a href="#">Jatin Khanna</a>.</p>
+          <p class="start M">New here? Start with <a href="#">The two-second glance&nbsp;→</a></p>
+        </div>
+        <div class="filters M"><span>All</span><span>Essays</span><span>Notes</span></div>
+        <div class="list">
+          <div class="year M">2026</div>
+          <div class="entry"><span class="d M">24 Nov</span><span class="t"></span><span><span class="tt H">The two-second glance: designing a cluster you barely look at</span><span class="dd R">What glance-time research asks of an instrument cluster, on four wheels and on two.</span></span><span class="mm M"><span class="ke">Essay</span><span>8 min</span></span></div>
+          <div class="entry"><span class="d M">17 Nov</span><span class="t"></span><span><span class="tt H">Making a tell-tale icon pack</span><span class="dd R">Notes from drawing the Vehicle Tell Tale Icon Pack, and the icons that were hardest to read.</span></span><span class="mm M"><span class="kn">Note</span><span>1 min</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row2">
+      <div>
+        <p class="label">Essay · desktop</p>
+        <div class="frame"><div class="essay" data-essay></div></div>
+      </div>
+      <div class="phone">
+        <p class="label">Essay · phone (375px)</p>
+        <div class="frame">
+          <div class="site-top">
+            <span class="brand H"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 15a8 8 0 0 1 16 0" stroke="var(--accent)" stroke-width="2.2"/><path d="M11 15l4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><b>Glance Time</b></span>
+            <span class="nav M"><span>Writing</span><span>About</span></span>
+          </div>
+          <div class="essay" data-essay></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<template id="essay">
+  <p class="meta U"><span class="ke">Essay</span> · 8 min read · 24 Nov 2026</p>
+  <h3 class="H">The two-second glance: designing a cluster you barely look at</h3>
+  <p class="dek R">What glance-time research asks of an instrument cluster, on four wheels and on two.</p>
+  <p class="meta U">By Jatin Khanna</p>
+  <div class="rail M"><i></i>38%</div>
+  <div class="contents U"><span>Contents</span><span>+</span></div>
+  <p class="p R">A rider at 60 km/h covers about 33 metres in two seconds. That is the whole budget for reading a speed, a fuel warning and a turn signal, so every element on the cluster has to earn its place.<sup class="M">1</sup></p>
+  <p class="p R">The rest of this essay is about what that budget does to layout, and what changes when the person reading it is wearing a helmet. See also <a href="#">tokens for the dark</a>.</p>
+  <h4 class="H">What a glance budget means for layout</h4>
+  <p class="p R">Placeholder paragraph to show how a full block of reading text sits under a heading, so the rhythm between Archivo and Lora is easy to judge at this size and line height.</p>
+  <p class="quote R">“[A quote from someone who shaped how you think about this.]”</p>
+  <h4 class="H">How I measured it</h4>
+  <dl class="dl U"><dt>Setup</dt><dd>[Rig, vehicle, route]</dd><dt>Sample</dt><dd>[Who, how many]</dd><dt>What counts</dt><dd>[Definition of a glance]</dd></dl>
+  <div class="notes U">1. [Source, caveat or detail.]</div>
+  <div class="signup">
+    <p class="R" style="margin:0">Thanks for reading. I'm Jatin, I design vehicle interfaces, and I send new essays and notes once a month.</p>
+    <div class="field U"><span>you@example.com</span><span>Subscribe</span></div>
+  </div>
+</template>
+
+<script>
+  // Demo text in the previews is for judging type only; it is not site content.
+  document.querySelectorAll('[data-essay]').forEach((el) => el.appendChild(document.getElementById('essay').content.cloneNode(true)));
+
+  const root = document.documentElement;
+  const labelFonts = {
+    'space':          { fam: "'Space Mono', monospace", size: '12px', wdth: '100%', track: '0', caps: 'none', name: 'Space Mono' },
+    'space-caps':     { fam: "'Space Mono', monospace", size: '11px', wdth: '100%', track: '0.06em', caps: 'uppercase', name: 'Space Mono, uppercase' },
+    'archivo-exp':    { fam: "'Archivo', sans-serif", size: '11.5px', wdth: '125%', track: '0.08em', caps: 'uppercase', name: 'Archivo Expanded, uppercase' },
+    'archivo-narrow': { fam: "'Archivo', sans-serif", size: '13px', wdth: '87%', track: '0.01em', caps: 'none', name: 'Archivo Narrow' },
+    'jetbrains':      { fam: "'JetBrains Mono', monospace", size: '12px', wdth: '100%', track: '0', caps: 'none', name: 'JetBrains Mono' },
+  };
+  const presets = {
+    '5 as shown':   { hw: 115, hg: 600, ht: -0.02, h1: 40, rs: 18, rl: 1.7, rg: 400, mf: 'space' },
+    '5a Balanced':  { hw: 110, hg: 650, ht: -0.02, h1: 40, rs: 18.5, rl: 1.7, rg: 400, mf: 'space' },
+    '5b Wide, light': { hw: 125, hg: 500, ht: -0.015, h1: 38, rs: 18, rl: 1.75, rg: 400, mf: 'archivo-exp' },
+    '5c Wide, heavy': { hw: 120, hg: 800, ht: -0.03, h1: 40, rs: 18, rl: 1.7, rg: 400, mf: 'space-caps' },
+    '5d Quiet':     { hw: 106, hg: 550, ht: -0.015, h1: 38, rs: 19, rl: 1.75, rg: 400, mf: 'archivo-narrow' },
+  };
+
+  const ids = ['hw', 'hg', 'ht', 'h1', 'rs', 'rl', 'rg', 'mf'];
+  const el = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+  const fmt = { hw: (v) => v + '%', hg: (v) => v, ht: (v) => (+v).toFixed(3) + 'em', h1: (v) => v + 'px', rs: (v) => v + 'px', rl: (v) => (+v).toFixed(2), rg: (v) => v };
+
+  function apply() {
+    const v = Object.fromEntries(ids.map((id) => [id, el[id].value]));
+    root.style.setProperty('--hw-wdth', v.hw + '%');
+    root.style.setProperty('--hw-wght', v.hg);
+    root.style.setProperty('--h-track', v.ht + 'em');
+    root.style.setProperty('--h1', v.h1 + 'px');
+    root.style.setProperty('--r-size', v.rs + 'px');
+    root.style.setProperty('--r-lh', v.rl);
+    root.style.setProperty('--r-wght', v.rg);
+    const m = labelFonts[v.mf];
+    root.style.setProperty('--m-fam', m.fam);
+    root.style.setProperty('--m-size', m.size);
+    root.style.setProperty('--m-wdth', m.wdth);
+    root.style.setProperty('--m-track', m.track);
+    root.style.setProperty('--m-case', m.caps);
+    for (const k of Object.keys(fmt)) document.getElementById(k + '-o').textContent = fmt[k](v[k]);
+    document.getElementById('out').textContent =
+      `Headings: Archivo, width ${v.hw}%, weight ${v.hg}, spacing ${fmt.ht(v.ht)}, essay title ${v.h1}px\n` +
+      `Reading: Lora ${v.rs}px, line height ${(+v.rl).toFixed(2)}, weight ${v.rg}\n` +
+      `Labels: ${m.name}`;
+    const match = Object.entries(presets).find(([, p]) => ids.every((id) => String(p[id]) === String(v[id]) || (+p[id] === +v[id])));
+    document.querySelectorAll('#presets button').forEach((b) => b.setAttribute('aria-pressed', match && b.textContent === match[0] ? 'true' : 'false'));
+  }
+  function load(p) { ids.forEach((id) => (el[id].value = p[id])); apply(); }
+
+  const pg = document.getElementById('presets');
+  Object.entries(presets).forEach(([name, p]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => load(p));
+    pg.appendChild(b);
+  });
+  ids.forEach((id) => el[id].addEventListener('input', apply));
+  document.querySelectorAll('[data-theme-btn]').forEach((b) => b.addEventListener('click', () => {
+    root.dataset.theme = b.dataset.themeBtn;
+    document.querySelectorAll('[data-theme-btn]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  }));
+  load(presets['5 as shown']);
+</script>
+</body>
+</html>

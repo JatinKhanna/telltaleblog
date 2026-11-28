@@ -1,0 +1,101 @@
+---
+// All / Essays / Notes. Hidden without JavaScript, so every post simply shows.
+const filters = [
+  { label: 'All', kind: '' },
+  { label: 'Essays', kind: 'Essay' },
+  { label: 'Notes', kind: 'Note' },
+];
+---
+
+<div class="filter" role="group" aria-label="Show" data-filter hidden>
+  {
+    filters.map((f, i) => (
+      <button type="button" class="label" data-kind={f.kind} aria-pressed={i === 0 ? 'true' : 'false'}>
+        {f.label}
+      </button>
+    ))
+  }
+</div>
+
+<script is:inline>
+  // The filter sits before the list in the page, so wait for the list to exist.
+  function initFilter() {
+    var group = document.querySelector('[data-filter]');
+    var list = document.querySelector('[data-post-list]');
+    if (!group || !list) return;
+    var buttons = group.querySelectorAll('button');
+    var signup = list.querySelector('#subscribe');
+    var SIGNUP_AFTER = 3;
+
+    function apply(kind) {
+      var visible = [];
+      var children = Array.prototype.slice.call(list.children);
+      children.forEach(function (el) {
+        if (el.hasAttribute('data-kind')) {
+          var show = !kind || el.getAttribute('data-kind') === kind;
+          el.hidden = !show;
+          if (show) visible.push(el);
+        }
+      });
+      // Hide a year heading when none of its posts are showing.
+      children.forEach(function (el, i) {
+        if (!el.hasAttribute('data-year')) return;
+        var any = false;
+        for (var j = i + 1; j < children.length && !children[j].hasAttribute('data-year'); j++) {
+          if (children[j].hasAttribute('data-kind') && !children[j].hidden) any = true;
+        }
+        el.hidden = !any;
+      });
+      // Keep the signup card after the 3rd visible row, or after the last if fewer.
+      if (signup && visible.length) {
+        var anchor = visible[Math.min(SIGNUP_AFTER, visible.length) - 1];
+        anchor.after(signup);
+      }
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-kind') === kind ? 'true' : 'false');
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute('data-kind'));
+      });
+    });
+    group.hidden = false;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFilter);
+  } else {
+    initFilter();
+  }
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0 16px;
+  }
+  .filter[hidden] {
+    display: none;
+  }
+  button {
+    height: 40px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+</style>

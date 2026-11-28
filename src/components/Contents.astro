@@ -1,0 +1,61 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+---
+
+{
+  items.length > 0 && (
+    <details class="contents">
+      <summary>
+        <span>Contents</span>
+        <span class="sign" aria-hidden="true" />
+      </summary>
+      <nav aria-label="In this essay">
+        {items.map((h) => (
+          <a href={`#${h.slug}`}>{h.text}</a>
+        ))}
+      </nav>
+    </details>
+  )
+}
+
+<style>
+  .contents {
+    margin-bottom: 32px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    padding: 14px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--ink);
+  }
+  .sign::before {
+    content: '+';
+  }
+  details[open] .sign::before {
+    content: '−';
+  }
+  nav {
+    padding: 0 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+  }
+</style>

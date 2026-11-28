@@ -1,0 +1,144 @@
+# Build brief — Glance Time
+
+## 1. What this site is
+
+A standalone blog with two kinds of post:
+
+| | Essay | Note |
+|---|---|---|
+| Length | 1,500–3,000 words | Under 300 words |
+| Structure | Headings, contents, footnotes, optional method block | No headings |
+| Images | Cover + figures | One optional image |
+| Page extras | Reading-progress bar, contents, signup at the end | None |
+
+The author's portfolio lives at https://www.jatinkhanna.in/ and is linked from About, the essay
+sign-off and the footer. It is NOT in the main navigation.
+
+## 2. Pages
+
+| Route | Source | Design reference |
+|---|---|---|
+| `/` | Home: intro + list of all posts + mid-list signup + About + Elsewhere | `docs/design/home.dc.html` |
+| `/essays/[slug]/` | Essay page | `docs/design/essay.dc.html` |
+| `/notes/[slug]/` | Note page | `docs/design/note.dc.html` |
+| `/rss.xml` | RSS feed of both types | — |
+| `/404` | Simple not-found page in the same style | — |
+
+## 3. Content model
+
+`src/content.config.ts` — two collections with zod schemas.
+
+Essay frontmatter:
+```yaml
+title: string            # required
+dek: string              # one-line summary, required
+date: 2026-12-01         # required
+topic: HMI | Systems | Mobility   # required
+cover: ./cover.jpg       # optional; image used on the essay page
+thumbnail: ./thumb.jpg   # optional; 3:2 image for lists. Falls back to cover, then to a plain tile
+draft: false             # drafts are excluded from build
+```
+
+Note frontmatter: same fields minus `cover`; `image` (optional, one figure).
+
+- Reading time: computed from word count (about 230 words per minute). Never typed by hand.
+- Notes over 300 words: print a build warning naming the file.
+- Footnotes: standard Markdown footnotes (`[^1]`). Render them as a "Notes" list at the end of the
+  essay, styled like the reference.
+- Method block: an MDX component `<Method setup="" sample="" counts="" limits="" />`, rendered as
+  the label/value list in the reference ("How I measured it").
+- Create two placeholder essays and two placeholder notes using bracketed text, so every page has
+  something to show. Use these titles:
+  - Essay: "The two-second glance: designing a cluster you barely look at" (HMI)
+  - Essay: "Tokens for the dark: a night mode for a safety-critical cluster" (Systems)
+  - Note: "Making a tell-tale icon pack" (HMI)
+  - Note: "What a cheap OBD2 adapter showed me on day one" (HMI)
+
+## 4. Design tokens
+
+Copy these into `src/styles/tokens.css`. Light is the default; dark applies with
+`[data-theme="dark"]` on `<html>`, and follows `prefers-color-scheme` when no choice is saved.
+
+| Token | Light | Dark |
+|---|---|---|
+Palette: orange #FB4F03, yellow #FBCB03, red #FB0333 with their tints and shades, and the
+grey ramp #EDEFF0 → #191B1C. (Revised 28 Nov 2026; replaces the original blue palette.)
+
+| Token | Light | Dark |
+|---|---|---|
+| --bg | #FFFFFF | #191B1C |
+| --ink | #191B1C | #EDEFF0 |
+| --body (secondary text) | #383B3D | #C2C9CC |
+| --prose (reading text) | #191B1C | #C2C9CC |
+| --muted | #595F61 | #9BA3A8 |
+| --line | #C2C9CC | #383B3D |
+| --track (progress bar empty) | #C2C9CC | #595F61 |
+| --card (tiles, placeholders) | #EDEFF0 | #232628 |
+| --link (link text, "Essay" label) | #C53C02 | #FF9A7B |
+| --accent (shapes only: logo arc, progress fill, quote rule, focus) | #FB4F03 | #FB4F03 |
+| --note ("Note" label) | #BD0224 | #FF7A76 |
+| --highlight (text selection, with #191B1C text) | #FBCB03 | #FBCB03 |
+
+#FB4F03 is only 3.4:1 on white, so it is never used for text in light mode.
+
+Type (revised 28 Nov 2026):
+- Headings: Archivo at width 120%, weight 500, letter-spacing -0.035em. H1 essay 42px (34px under
+  760px), home hero 46px (34px), note H1 32px (28px), H2 26px. Logo name weight 700.
+- UI text (meta lines, buttons, Contents): Archivo at normal width.
+- Reading text: Lora, 16px, line-height 1.6, weight 400. Dek 18px.
+- Small labels: Archivo at width 87%, letter-spacing 0.01em, 12–13px (header nav, footer, dates in lists).
+- Reading column: max-width 680px, centred. Page chrome: max-width 1080px.
+- Radius 0. Borders 1px var(--line).
+
+## 5. Components
+
+- `Header` — logo mark (gauge SVG from the reference) + "Glance Time", nav: Writing, About,
+  theme toggle (44×44 button, sun/moon icon).
+- `Footer` — "© {year} Glance Time · Jatin Khanna", RSS, Portfolio ↗.
+- `PostRow` — home list row: date | 3:2 thumbnail (160px) | title + dek | type + read time.
+  Under 760px: thumbnail 96px left, date hidden, meta under the title.
+- `SignupCard` — tinted card, heading "Found something useful so far?", one line, email input +
+  Subscribe button. The form posts to `site.config.ts → newsletter.action` (Substack or Buttondown
+  URL, set later). On the home page it appears AFTER the 3rd post, never at the top. On essays it
+  appears once, after the footnotes, worded "Thanks for reading…".
+- `ProgressRail` — essays only (see §6).
+- `Contents` — `<details>` closed by default, built from the essay's H2s.
+- `KeepReading` — two related posts with 112px thumbnails (same topic first, then newest).
+- `Method` — MDX component (§3).
+
+## 6. Behaviour
+
+Theme toggle
+- Inline script in `<head>` sets `data-theme` before paint (no flash). Saved in localStorage key
+  `theme`; wrap storage access in try/catch.
+
+Reading-progress bar (essay page)
+- Desktop (over 900px): a 4px × 280px vertical bar sitting 56px left of the reading column,
+  `position: sticky; top: 96px`, with the percentage in mono 11px under it. Empty track uses
+  --track so it is visible at 0%; fill uses --accent.
+- Under 900px: replace it with a 4px horizontal bar stuck to the top of the viewport.
+- Progress = how far the article element has scrolled through the viewport, measured from the
+  article's `getBoundingClientRect()` on scroll (passive listener, throttled with
+  requestAnimationFrame). Don't measure from `window.scrollY` alone.
+- `role="progressbar"` with aria-valuenow updated.
+
+Home filter
+- Buttons: All / Essays / Notes (aria-pressed). Filtering hides rows client-side; the signup card
+  stays after the 3rd visible row (or after the last if fewer).
+- Without JavaScript, all posts show and the buttons are hidden.
+
+## 7. SEO and sharing
+
+- Per-page `<title>`, meta description (the dek), canonical URL, Open Graph + Twitter tags.
+- OG image: the post's cover/thumbnail if present, else a default image in `public/og-default.png`
+  (create a simple placeholder).
+- Sitemap and RSS linked in `<head>`.
+
+## 8. Done means
+
+- [ ] `npm run build` passes with no warnings (except the >300-word note warning if triggered).
+- [ ] All pages match the design references at 1440px and 375px.
+- [ ] Light and dark both pass 4.5:1 for text.
+- [ ] Progress bar visible at 0% and fills to 100% at the end of the article.
+- [ ] Home works with JavaScript disabled.
+- [ ] Lighthouse: Performance, Accessibility, Best Practices, SEO all 95+ on the essay page.

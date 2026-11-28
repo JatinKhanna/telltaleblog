@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivo pairings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=JetBrains+Mono:wght@400&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Geist+Mono:wght@400&family=Lora:ital,wght@0,400;1,400&family=Space+Mono&display=swap">
+<style>
+  /* The site's current palette (from the Canva palette). */
+  :root {
+    --bg: #FFFFFF; --ink: #191B1C; --body: #383B3D; --prose: #191B1C; --muted: #595F61;
+    --line: #C2C9CC; --track: #C2C9CC; --card: #EDEFF0; --link: #C53C02; --accent: #FB4F03; --note: #BD0224;
+  }
+  [data-theme="dark"] {
+    --bg: #191B1C; --ink: #EDEFF0; --body: #C2C9CC; --prose: #C2C9CC; --muted: #9BA3A8;
+    --line: #383B3D; --track: #595F61; --card: #232628; --link: #FF9A7B; --accent: #FB4F03; --note: #FF7A76;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; transition: background .2s, color .2s; }
+  a { color: var(--link); }
+  ::selection { background: #FBCB03; color: #191B1C; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .bar h1 { margin: 0; font-size: 17px; font-weight: 700; margin-right: auto; }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 13px 'Archivo', sans-serif; color: var(--muted); }
+  .group > span { margin-right: 4px; }
+  .group button { height: 36px; padding: 0 12px; background: transparent; color: var(--muted); border: 1px solid var(--line); font: inherit; cursor: pointer; }
+  .group button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; }
+  .intro { max-width: 760px; font: 17px/1.6 'Archivo', sans-serif; color: var(--body); margin: 8px 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(540px, 100%), 1fr)); gap: 24px; }
+
+  .opt { border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .opt-head { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; font: 13px/1.5 'Archivo', sans-serif; color: var(--muted); }
+  .opt-head b { font: 700 16px 'Archivo', sans-serif; color: var(--ink); }
+  .opt-head .why { font-size: 15px; color: var(--body); }
+  .load { font-size: 12px; }
+  .load.bad { color: var(--note); }
+
+  /* Each sample uses its option's fonts:
+     --h heading family, --hs heading width, --hw heading weight,
+     --r reading family, --rs reading size,
+     --m label family, --ms label width, --mt label letter-spacing. */
+  .sample { padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .h { font-family: var(--h); font-stretch: var(--hs, 100%); }
+  .m { font-family: var(--m); font-stretch: var(--ms, 100%); letter-spacing: var(--mt, 0); }
+  .r { font-family: var(--r); }
+  .s-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .s-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+  .s-nav { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+  .s-nav span:first-child { color: var(--ink); }
+  .s-meta { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  .k-essay { color: var(--link); } .k-note { color: var(--note); }
+  .s-h1 { margin: 0; font-weight: var(--hw, 600); font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; }
+  .s-dek { margin: 0; font-size: calc(var(--rs, 19px) + 1px); line-height: 1.5; color: var(--body); }
+  .s-h2 { margin: 6px 0 0; font-weight: var(--hw, 600); font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+  .s-p { margin: 0; font-size: var(--rs, 19px); line-height: 1.7; color: var(--prose); }
+  .s-p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .s-p sup { font-size: 12px; color: var(--link); }
+  .s-quote { margin: 4px 0; padding-left: 18px; border-left: 2px solid var(--accent); font-style: italic; font-size: 20px; line-height: 1.5; color: var(--ink); }
+  .s-dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
+  .s-dl dt { color: var(--muted); } .s-dl dd { margin: 0; }
+  .s-row { margin-top: 8px; display: grid; grid-template-columns: 64px 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .s-row .d { font-size: 12px; color: var(--muted); }
+  .s-row .t { aspect-ratio: 3/2; background: var(--card); }
+  .s-row .tt { display: block; font-weight: var(--hw, 600); font-size: 18px; line-height: 1.3; }
+  .s-row .dd { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--body); }
+  .s-row .mm { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .s-row .mm span { margin-right: 8px; }
+  .s-prog { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+  .s-prog i { flex: 1; height: 4px; background: var(--track); position: relative; }
+  .s-prog i::after { content: ""; position: absolute; inset: 0 60% 0 0; background: var(--accent); }
+  .s-btn { align-self: flex-start; height: 44px; padding: 0 18px; background: var(--ink); color: var(--bg); border: 0; font-size: 14px; }
+
+  @media (max-width: 560px) {
+    .s-h1 { font-size: 30px; }
+    .s-row { grid-template-columns: 80px minmax(0, 1fr); }
+    .s-row .d { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <h1>Archivo pairings</h1>
+    <div class="group" role="group" aria-label="Theme">
+      <span>Theme</span>
+      <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="intro">Archivo is in every card. It has a width axis, from condensed to expanded, so some options also change its width. Each card shows the same slice of the site in your new palette: the header, an essay opening, the method list, a list row and a button. Fonts load from Google for this comparison. The chosen ones will be self-hosted on the site.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<template id="tpl">
+  <article class="opt">
+    <div class="opt-head">
+      <b data-name></b>
+      <span data-fonts></span>
+      <span class="why" data-why></span>
+      <span class="load" data-load></span>
+    </div>
+    <div class="sample">
+      <div class="s-top">
+        <span class="s-brand h"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 15a8 8 0 0 1 16 0" stroke="var(--accent)" stroke-width="2.2"/><path d="M11 15l4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Glance Time</span>
+        <span class="s-nav m"><span>Writing</span><span>About</span></span>
+      </div>
+      <p class="s-meta h"><span class="k-essay">Essay</span> · 8 min read · 24 Nov 2026</p>
+      <h2 class="s-h1 h">The two-second glance: designing a cluster you barely look at</h2>
+      <p class="s-dek r">What glance-time research asks of an instrument cluster, on four wheels and on two.</p>
+      <div class="s-prog m"><i></i>40%</div>
+      <p class="s-p r">A rider at 60 km/h covers about 33 metres in two seconds. That is the whole budget for reading a speed, a fuel warning and a turn signal, so every element on the cluster has to earn its place.<sup class="m">1</sup> See also <a href="#">tokens for the dark</a>.</p>
+      <h3 class="s-h2 h">How I measured it</h3>
+      <dl class="s-dl h"><dt>Setup</dt><dd>[Rig, vehicle, route]</dd><dt>Sample</dt><dd>[Who, how many]</dd></dl>
+      <p class="s-quote r">“[A quote from someone who shaped how you think about this.]”</p>
+      <div class="s-row">
+        <span class="d m">10 Nov</span><span class="t"></span>
+        <span><span class="tt h">What a cheap OBD2 adapter showed me on day one</span><span class="dd r">First logs from my ELM327 logger prototype, and what the dashboard leaves out.</span><span class="mm m"><span class="k-note">Note</span>1 min</span></span>
+      </div>
+      <button class="s-btn h" type="button">Subscribe</button>
+    </div>
+  </article>
+</template>
+
+<script>
+  // The paragraph above is demo text for judging type only; it is not site content.
+  const A = "'Archivo'";
+  const options = [
+    { name: '1 · Archivo + Source Serif 4', fonts: 'Archivo / Source Serif 4 / JetBrains Mono',
+      why: 'The smallest change: swap Space Grotesk for Archivo and keep the reading serif and mono labels.',
+      h: A, r: "'Source Serif 4'", m: "'JetBrains Mono'" },
+    { name: '2 · Condensed signage', fonts: 'Archivo Condensed (headings) / Source Serif 4 / Archivo (labels)',
+      why: 'Headings narrowed like road signs and cluster type. More words fit per line, and the tall, tight shapes read fast. No mono anywhere.',
+      h: A, hs: '78%', hw: 700, r: "'Source Serif 4'", m: A, ms: '87%', mt: '0.02em' },
+    { name: '3 · Warm reading', fonts: 'Archivo / Literata / IBM Plex Mono',
+      why: 'Literata is a soft, open serif drawn for long reading on screens. It balances Archivo’s grotesque edge.',
+      h: A, r: "'Literata'", rs: '18px', m: "'IBM Plex Mono'" },
+    { name: '4 · Editorial', fonts: 'Archivo / Newsreader / Geist Mono',
+      why: 'Newsreader has a newspaper feel and was made for news on screens. It gives the most magazine-like result.',
+      h: A, hw: 700, r: "'Newsreader'", rs: '20px', m: "'Geist Mono'" },
+    { name: '5 · Expanded + Lora', fonts: 'Archivo Expanded (headings) / Lora / Space Mono',
+      why: 'Wide, confident headings with a calligraphic serif underneath. The boldest look in the set.',
+      h: A, hs: '115%', hw: 600, r: "'Lora'", rs: '18px', m: "'Space Mono'" },
+    { name: '6 · All Archivo', fonts: 'Archivo throughout (headings, reading text, labels)',
+      why: 'One family for everything, with sans-serif reading text. Clean and very consistent, though less bookish for 3,000-word essays.',
+      h: A, hw: 700, r: A, rs: '18px', m: A, ms: '87%', mt: '0.02em' },
+    { name: '7 · Archivo + Source Serif, no mono', fonts: 'Archivo / Source Serif 4 / Archivo (labels)',
+      why: 'Like option 1 but with only two families. Labels use slightly narrowed Archivo instead of a code font.',
+      h: A, r: "'Source Serif 4'", m: A, ms: '87%', mt: '0.02em' },
+  ];
+
+  const grid = document.getElementById('grid');
+  const tpl = document.getElementById('tpl');
+  options.forEach((o) => {
+    const el = tpl.content.firstElementChild.cloneNode(true);
+    const set = (k, v) => v && el.style.setProperty(k, v);
+    set('--h', o.h + ', system-ui, sans-serif');
+    set('--r', o.r + (o.r === A ? ', system-ui, sans-serif' : ', Georgia, serif'));
+    set('--m', o.m + ', ui-monospace, monospace');
+    set('--hs', o.hs); set('--hw', o.hw); set('--rs', o.rs); set('--ms', o.ms); set('--mt', o.mt);
+    el.querySelector('[data-name]').textContent = o.name;
+    el.querySelector('[data-fonts]').textContent = o.fonts;
+    el.querySelector('[data-why]').textContent = o.why;
+    el.dataset.fams = JSON.stringify([...new Set([o.h, o.r, o.m].map((f) => f.replace(/'/g, '')))]);
+    grid.appendChild(el);
+  });
+
+  // Flag any font that didn't load, so a fallback is never mistaken for the real thing.
+  document.fonts.ready.then(() => {
+    const loaded = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
+    document.querySelectorAll('.opt').forEach((el) => {
+      const missing = JSON.parse(el.dataset.fams).filter((f) => !loaded.has(f));
+      const out = el.querySelector('[data-load]');
+      if (missing.length) { out.textContent = 'Not loaded (showing a fallback): ' + missing.join(', '); out.classList.add('bad'); }
+    });
+  });
+
+  document.querySelectorAll('[data-theme-btn]').forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.themeBtn;
+    document.querySelectorAll('[data-theme-btn]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  }));
+</script>
+</body>
+</html>

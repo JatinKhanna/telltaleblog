@@ -1,0 +1,158 @@
+---
+// Newsletter signup. "home" sits after the 3rd post; "essay" sits once after the footnotes.
+import { site } from '../site.config';
+
+interface Props {
+  variant: 'home' | 'essay';
+}
+
+const { variant } = Astro.props;
+const inputId = `signup-email-${variant}`;
+const action = site.newsletter.action || undefined;
+---
+
+{
+  variant === 'essay' ? (
+    <section class="signup essay" aria-label="Newsletter">
+      <p class="lede">
+        Thanks for reading. I'm Jatin, I design vehicle interfaces, and I send new essays and notes once a month.{' '}
+        <a href={site.portfolio}>More about me ↗</a>
+      </p>
+      <form class="form" action={action} method="post">
+        <label for={inputId}>Email address</label>
+        <div class="row">
+          <input id={inputId} name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <button type="submit">Subscribe</button>
+        </div>
+      </form>
+    </section>
+  ) : (
+    <form id="subscribe" class="signup home" action={action} method="post">
+      <div class="copy">
+        <h3>Found something useful so far?</h3>
+        <p class="lede">
+          {site.newsletter.name} sends new essays and notes once a month, with one longer look at what moved. Nothing
+          else.
+        </p>
+      </div>
+      <div class="form">
+        <label for={inputId} class="label">
+          Email address
+        </label>
+        <div class="row">
+          <input id={inputId} name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <button type="submit" class="label">
+            Subscribe →
+          </button>
+        </div>
+        <a class="rss label" href="/rss.xml">
+          or RSS
+        </a>
+      </div>
+    </form>
+  )
+}
+
+<style>
+  .signup {
+    background: var(--card);
+    padding: 28px;
+  }
+  .essay {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .home {
+    margin: 24px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 20px 40px;
+    align-items: end;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.55;
+    color: var(--body);
+  }
+  .lede a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .home label {
+    font-size: 12px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  input {
+    flex: 1 1 200px;
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-right: none;
+    font-family: var(--font-ui);
+    font-size: 16px;
+  }
+  .home input {
+    flex-basis: 180px;
+    height: 48px;
+  }
+  input::placeholder {
+    color: var(--muted);
+  }
+  button {
+    height: 46px;
+    padding: 0 18px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .home button {
+    height: 48px;
+    padding: 0 20px;
+    font-family: var(--font-label);
+    font-stretch: var(--label-stretch);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  button:hover {
+    background: var(--link);
+    border-color: var(--link);
+  }
+  .rss {
+    font-size: 12px;
+    color: var(--muted);
+    align-self: flex-start;
+  }
+</style>

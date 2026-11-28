@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { getAllPosts } from '../lib/posts';
+
+const latest = (await getAllPosts()).slice(0, 3);
+---
+
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <div class="column">
+    <p class="code label">404</p>
+    <h1>This page isn't here.</h1>
+    <p class="lede">The link may be old, or the address may have a typo.</p>
+    <p class="back label"><a href="/">← All writing</a></p>
+
+    {
+      latest.length > 0 && (
+        <section class="latest" aria-labelledby="latest">
+          <h2 id="latest">Latest</h2>
+          {latest.map((p) => (
+            <a href={p.href}>
+              <b>{p.title}</b>
+              <span>{p.kind}</span>
+            </a>
+          ))}
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .column {
+    max-width: calc(var(--reading-width) + 48px);
+    margin: 0 auto;
+    padding: 72px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .code {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: 42px;
+    line-height: 1.08;
+  }
+  .lede {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--dek-size);
+    line-height: 1.5;
+    color: var(--body);
+  }
+  .back {
+    margin: 0;
+    font-size: 13px;
+  }
+  .back a {
+    color: var(--link);
+  }
+  .latest {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h2 {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .latest a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .latest b {
+    font-weight: var(--heading-weight);
+    font-stretch: var(--heading-stretch);
+    letter-spacing: var(--heading-tracking);
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .latest a:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .latest span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .column {
+      padding: 48px var(--gutter) 48px;
+    }
+    h1 {
+      font-size: 32px;
+    }
+  }
+</style>

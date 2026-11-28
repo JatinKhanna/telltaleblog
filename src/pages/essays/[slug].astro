@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contents from '../../components/Contents.astro';
+import Method from '../../components/Method.astro';
+import ProgressRail from '../../components/ProgressRail.astro';
+import SignupCard from '../../components/SignupCard.astro';
+import KeepReading from '../../components/KeepReading.astro';
+import { getEssays, readingMinutes, formatDate, type Essay } from '../../lib/posts';
+import { site } from '../../site.config';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const essays = await getEssays();
+  return essays.map((essay) => ({ params: { slug: essay.id }, props: { essay } }));
+}
+
+interface Props {
+  essay: Essay;
+}
+
+const { essay } = Astro.props;
+const { title, dek, date, topic, cover } = essay.data;
+const { Content, headings } = await render(essay);
+const minutes = readingMinutes(essay.body);
+const href = `/essays/${essay.id}/`;
+---
+
+<Base title={title} description={dek} image={cover ?? essay.data.thumbnail} type="article" published={date}>
+  <ProgressRail slot="top" variant="bar" target="essay" />
+
+  <div class="column">
+    <ProgressRail variant="rail" target="essay" />
+
+    <article id="essay">
+      <header class="intro">
+        <p class="meta">
+          <span class="kind-essay">Essay</span> · {minutes} min read · <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        </p>
+        <h1>{title}</h1>
+        <p class="dek">{dek}</p>
+        <p class="meta">By {site.author}</p>
+      </header>
+
+      {
+        cover && (
+          <figure class="cover">
+            <Image src={cover} alt="" width={1360} loading="eager" fetchpriority="high" />
+          </figure>
+        )
+      }
+
+      <Contents headings={headings} />
+
+      <div class="prose">
+        <Content components={{ Method }} />
+      </div>
+    </article>
+
+    <SignupCard variant="essay" />
+
+    <KeepReading currentHref={href} topic={topic} />
+  </div>
+</Base>
+
+<style>
+  .column {
+    position: relative;
+    max-width: calc(var(--reading-width) + 48px);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .intro {
+    padding: 56px 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .meta {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: 42px;
+    line-height: 1.08;
+  }
+  .dek {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--dek-size);
+    line-height: 1.5;
+    color: var(--body);
+  }
+  .cover {
+    margin: 0 0 28px;
+    background: var(--card);
+  }
+  .cover :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 760px) {
+    .column {
+      padding: 0 var(--gutter);
+    }
+    h1 {
+      font-size: 34px;
+    }
+  }
+</style>
