@@ -1,18 +1,28 @@
-// The one place the site's name and links live. Change the name here and it changes everywhere.
+import data from './data/site.json' with { type: 'json' };
+
+// The site's name, author and links live in src/data/site.json, which Pages CMS edits.
+// Pages CMS leaves out empty fields, so optional ones need a fallback here.
+interface Settings {
+  name: string;
+  author: string;
+  description: string;
+  portfolio: string;
+  newsletterName: string;
+  newsletterAction?: string;
+}
+const settings: Settings = data;
+
 export const site = {
-  name: 'Glance Time',
-  author: 'Jatin Khanna',
-  description:
-    'Essays and short notes on in-vehicle interfaces, the design systems behind them, and living with vehicles in India.',
+  name: settings.name,
+  author: settings.author,
+  description: settings.description,
   // Used for canonical URLs, share tags, RSS and the sitemap.
   url: 'https://telltale.blog',
-  portfolio: 'https://www.jatinkhanna.in/',
-  // The "New here? Start with …" post on the home page.
-  startHere: '/essays/the-two-second-glance/',
+  portfolio: settings.portfolio,
   newsletter: {
-    name: 'Slow News',
+    name: settings.newsletterName,
     // Substack or Buttondown form URL, set later.
-    action: '',
+    action: settings.newsletterAction ?? '',
   },
   wordsPerMinute: 230,
   noteWordLimit: 300,

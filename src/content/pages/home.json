@@ -1,0 +1,21 @@
+{
+  "headline": "Designing for people who should be looking at the road.",
+  "intro": "Essays and short notes on in-vehicle interfaces, the design systems behind them, and living with vehicles in India.",
+  "startHere": "/essays/the-two-second-glance/",
+  "about": "I'm Jatin Khanna, a Senior UX Designer working on automotive HMI and design systems, and an Adjunct Professor at the College of Art, University of Delhi. {name} is where I write things down.",
+  "portfolioLabel": "See my work at jatinkhanna.in",
+  "elsewhere": [
+    {
+      "label": "Breakdown on Automotive UX",
+      "url": "https://automotivedesignplanet.com/stories/1698845374-a-breakdown-on-automotive-ux"
+    },
+    {
+      "label": "Sound Advice: My thoughts on Sonic Branding",
+      "url": "https://medium.com/@jatinkhanna/sound-advice-5e2e1150832a"
+    },
+    {
+      "label": "Small Talk: My thoughts on Voice User Interfaces",
+      "url": "https://medium.com/@jatinkhanna/small-talk-847e545a57c3"
+    }
+  ]
+}

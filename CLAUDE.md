@@ -1,7 +1,8 @@
 # Glance Time — project rules
 
 Personal blog by Jatin Khanna about in-vehicle UX, design systems and living with vehicles in India.
-"Glance Time" is a working name. Keep it in ONE place (`src/site.config.ts`) so it can change.
+"Glance Time" is a working name. Keep it in ONE place (`src/data/site.json`, read through
+`src/site.config.ts`) so it can change.
 
 Read `docs/BRIEF.md` before starting any task. The visual reference is in `docs/design/`
 (`home.dc.html`, `essay.dc.html`, `note.dc.html`). Those files use a design-tool template
@@ -13,6 +14,10 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
 
 - Astro (latest stable), static output, TypeScript strict.
 - Content in Markdown/MDX via Astro content collections: `src/content/essays/`, `src/content/notes/`.
+- Editing: Pages CMS (hosted, app.pagescms.org), set up by `.pages.yml`. It commits straight to GitHub,
+  so pull before working locally. When a content field changes in `src/content.config.ts` or
+  `src/data/site.json`, change `.pages.yml` too. Home page text is in `src/content/pages/home.json`;
+  uploaded images go in `src/media/` and are written as `../../media/…`.
 - Plain CSS with custom properties in `src/styles/tokens.css`. No Tailwind, no UI library.
 - Fonts self-hosted with @fontsource-variable, Latin subset only: Archivo (headings at 120% width,
   UI text, and small labels at 87% width) and Lora (reading text). No monospace font.

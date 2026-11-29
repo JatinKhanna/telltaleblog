@@ -1,0 +1,229 @@
+# Pages CMS (app.pagescms.org): the editing forms for this blog.
+# Every save is a commit to GitHub, and Vercel then publishes it.
+media:
+  - name: images
+    label: Images
+    input: src/media
+    # Relative, so Astro can find and optimise the image. Works from any folder in src/content/.
+    output: ../../media
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+
+components:
+  title:
+    type: string
+    label: Title
+    required: true
+  dek:
+    type: text
+    label: Summary
+    description: One line. Shown in the list, under the title and in search results.
+    required: true
+  date:
+    type: date
+    label: Date
+    description: Posts are listed newest first. A future date does not delay publishing.
+    required: true
+    options:
+      format: yyyy-MM-dd
+  topic:
+    type: select
+    label: Topic
+    required: true
+    options:
+      values: [HMI, Systems, Mobility]
+  thumbnail:
+    type: image
+    label: Thumbnail
+    description: Optional. Shown in lists, cropped to 3:2. Falls back to the post's main image.
+  draft:
+    type: boolean
+    label: Draft
+    description: On = hidden from the live site. Turn off to publish.
+    default: true
+
+content:
+  - name: essays
+    label: Essays
+    type: collection
+    path: src/content/essays
+    filename:
+      template: '{primary}.mdx'
+      field: create
+    view:
+      fields: [title, date, topic, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, dek]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, component: title }
+      - { name: dek, component: dek }
+      - { name: date, component: date }
+      - { name: topic, component: topic }
+      - name: cover
+        type: image
+        label: Cover image
+        description: Optional. Shown at the top of the essay.
+      - { name: thumbnail, component: thumbnail }
+      - { name: draft, component: draft }
+      - name: body
+        type: code
+        label: Essay text (Markdown)
+        description: 'Heading: ## Heading. Link: [text](https://…). Quote: > text. Footnote: [^1] in the text, then [^1]: note at the end. Image: upload under Images, then ![description](../../media/file-name.jpg). Avoid the characters < and { in ordinary text.'
+        required: true
+        options:
+          format: mdx
+
+  - name: notes
+    label: Notes
+    type: collection
+    path: src/content/notes
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, topic, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, dek]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, component: title }
+      - { name: dek, component: dek }
+      - { name: date, component: date }
+      - { name: topic, component: topic }
+      - name: image
+        type: image
+        label: Image
+        description: Optional. One figure, shown after the text.
+      - name: imageAlt
+        type: string
+        label: Image description
+        description: Describe the image for people who can't see it.
+      - name: caption
+        type: string
+        label: Image caption
+      - name: related
+        type: object
+        label: Related link
+        description: Optional. Shown at the end of the note.
+        fields:
+          - name: label
+            type: string
+            label: Link text
+            required: true
+          - name: url
+            type: string
+            label: Address
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: Start with https://
+      - { name: thumbnail, component: thumbnail }
+      - { name: draft, component: draft }
+      - name: body
+        type: code
+        label: Note text (Markdown)
+        description: 'Under 300 words, no headings. Link: [text](https://…).'
+        required: true
+        options:
+          format: markdown
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/pages/home.json
+    operations: false
+    fields:
+      - name: headline
+        type: text
+        label: Headline
+        required: true
+      - name: intro
+        type: text
+        label: Intro
+        description: '"By" and your name are added after this.'
+        required: true
+      - name: startHere
+        type: string
+        label: '"New here? Start with" post'
+        description: The post's address, such as /essays/the-two-second-glance/. Leave empty to hide the line.
+        pattern:
+          regex: '^/(essays|notes)/[^/\s]+/$'
+          message: Use the form /essays/post-name/
+      - name: photo
+        type: image
+        label: Photo
+        description: Square works best.
+      - name: about
+        type: text
+        label: About
+        description: Leave a blank line between paragraphs. {name} becomes the site name.
+        required: true
+      - name: portfolioLabel
+        type: string
+        label: Portfolio link text
+        required: true
+      - name: elsewhere
+        type: object
+        label: Elsewhere links
+        list: true
+        fields:
+          - name: label
+            type: string
+            label: Link text
+            required: true
+          - name: url
+            type: string
+            label: Address
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: Start with https://
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    operations: false
+    fields:
+      - name: name
+        type: string
+        label: Site name
+        required: true
+      - name: author
+        type: string
+        label: Author
+        required: true
+      - name: description
+        type: text
+        label: Description
+        description: Shown in search results, shared links and RSS.
+        required: true
+      - name: portfolio
+        type: string
+        label: Portfolio address
+        required: true
+        pattern:
+          regex: '^https?://\S+$'
+          message: Start with https://
+      - name: newsletterName
+        type: string
+        label: Newsletter name
+        required: true
+      - name: newsletterAction
+        type: string
+        label: Newsletter form address
+        description: From Substack or Buttondown. Subscribe won't work until this is filled in.
+        pattern:
+          regex: '^https://\S+$'
+          message: Start with https://
+
+settings:
+  content:
+    merge: true

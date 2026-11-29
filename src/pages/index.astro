@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostRow from '../components/PostRow.astro';
 import SignupCard from '../components/SignupCard.astro';
@@ -9,7 +11,14 @@ import { site } from '../site.config';
 const posts = await getAllPosts();
 const signupAfter = Math.min(3, posts.length); // after the 3rd post, or the last if fewer
 
-const startHere = posts.find((p) => p.href === site.startHere);
+const home = (await getEntry('pages', 'home'))!.data;
+// {name} stands for the site name, so the name still lives in one place.
+const about = home.about
+  .replaceAll('{name}', site.name)
+  .split(/\n\s*\n/)
+  .filter((p) => p.trim());
+
+const startHere = posts.find((p) => p.href === home.startHere);
 const startLabel = startHere?.title.split(':')[0];
 
 // Flat list of year headings and rows, so the filter can move the signup card between rows.
@@ -29,10 +38,9 @@ posts.forEach((p, index) => {
 <Base>
   <div class="wrap">
     <section class="hero">
-      <h1>Designing for people who should be looking at the road.</h1>
+      <h1>{home.headline}</h1>
       <p class="lede">
-        Essays and short notes on in-vehicle interfaces, the design systems behind them, and living with vehicles in
-        India. By <a href="#about">{site.author}</a>.
+        {home.intro} By <a href="#about">{site.author}</a>.
       </p>
       {
         startHere && (
@@ -64,28 +72,31 @@ posts.forEach((p, index) => {
 
     <section id="about" class="about">
       <div class="bio">
-        <div class="photo label" aria-hidden="true">[photo]</div>
+        {
+          home.photo ? (
+            <Image class="photo" src={home.photo} alt="" width={128} height={128} fit="cover" />
+          ) : (
+            <div class="photo label" aria-hidden="true">
+              [photo]
+            </div>
+          )
+        }
         <div class="stack">
           <h2>About</h2>
-          <p>
-            I'm Jatin Khanna, a Senior UX Designer working on automotive HMI and design systems, and an Adjunct Professor
-            at the College of Art, University of Delhi. {site.name} is where I write things down.
-          </p>
-          <a class="label work" href={site.portfolio}>See my work at jatinkhanna.in ↗</a>
+          {about.map((p) => <p>{p}</p>)}
+          <a class="label work" href={site.portfolio}>{home.portfolioLabel} ↗</a>
         </div>
       </div>
-      <div class="stack elsewhere">
-        <h2>Elsewhere</h2>
-        <a href="https://automotivedesignplanet.com/stories/1698845374-a-breakdown-on-automotive-ux">
-          Breakdown on Automotive UX ↗
-        </a>
-        <a href="https://medium.com/@jatinkhanna/sound-advice-5e2e1150832a">
-          Sound Advice: My thoughts on Sonic Branding ↗
-        </a>
-        <a href="https://medium.com/@jatinkhanna/small-talk-847e545a57c3">
-          Small Talk: My thoughts on Voice User Interfaces ↗
-        </a>
-      </div>
+      {
+        home.elsewhere.length > 0 && (
+          <div class="stack elsewhere">
+            <h2>Elsewhere</h2>
+            {home.elsewhere.map((link) => (
+              <a href={link.url}>{link.label} ↗</a>
+            ))}
+          </div>
+        )
+      }
     </section>
   </div>
 </Base>
@@ -150,7 +161,9 @@ posts.forEach((p, index) => {
   }
   .photo {
     flex: 0 0 64px;
+    width: 64px;
     height: 64px;
+    object-fit: cover;
     background: var(--card);
     display: flex;
     align-items: center;

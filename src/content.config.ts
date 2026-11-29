@@ -33,10 +33,22 @@ const notes = defineCollection({
       // Optional "Related:" link in the sign-off, e.g. the Figma file a note is about.
       related: z.object({ label: z.string(), url: z.url() }).optional(),
       draft: z.boolean().default(false),
-    }).refine((d) => !d.image || d.imageAlt, {
-      message: 'Notes with an image need imageAlt (use "" only if the image is purely decorative).',
-      path: ['imageAlt'],
     }),
 });
 
-export const collections = { essays, notes };
+// Text for the home page, edited in Pages CMS. Post content never goes here.
+const pages = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/pages' }),
+  schema: ({ image }) =>
+    z.object({
+      headline: z.string(),
+      intro: z.string(),
+      startHere: z.string().optional(),
+      photo: image().optional(),
+      about: z.string(),
+      portfolioLabel: z.string(),
+      elsewhere: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    }),
+});
+
+export const collections = { essays, notes, pages };
