@@ -6,5 +6,7 @@
   "newsletterAction": "https://substack.com/@jatinkhanna1",
   "headingFont": "Archivo Wide",
   "readingFont": "Lora",
-  "textSize": "16"
+  "textSize": "16",
+  "headingGoogleFont": "Archivo Wide",
+  "readingGoogleFont": "Google Sans"
 }
