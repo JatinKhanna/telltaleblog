@@ -44,7 +44,7 @@ function customFamily(slot: FontSlot) {
         ...shared,
         name,
         provider: fontProviders.google(),
-        weights: ['400', '500', '700'] as [string, ...string[]],
+        weights: ['400', '500', '600', '700'] as [string, ...string[]],
         subsets: ['latin'] as [string, ...string[]],
       },
     ];

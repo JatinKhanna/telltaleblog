@@ -1,6 +1,17 @@
 {
   "headline": "Designing for people who should be looking at the road.",
-  "intro": "Essays and short notes by a petrolhead on design, culture, tech, products and more. ",
+  "intro": "Essays and short notes on HMI, vehicles, and designing the things we operate while moving.",
+  "byline": "a Senior UX Designer working on automotive HMI (JLR, Norton Motorcycles) and Adjunct Professor at the College of Art, University of Delhi",
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:hello@jatinkhanna.in"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jatinkhanna02/"
+    }
+  ],
   "startHere": "/essays/post-name/",
   "about": "I'm Jatin Khanna, a Product Designer working on automotive HMI and design systems. ",
   "elsewhere": [

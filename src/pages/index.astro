@@ -44,8 +44,17 @@ rest.forEach((p, index) => {
     <section class="hero">
       <h1 data-enter>{home.headline}</h1>
       <p class="lede" data-enter style="--i: 1">
-        {home.intro} By <a href="#about">{site.author}</a>.
+        {home.intro} By <a href="#about">{site.author}</a>{home.byline && `, ${home.byline.trim()}`}.
       </p>
+      {
+        home.links.length > 0 && (
+          <nav class="links" aria-label="Contact" data-enter style="--i: 1">
+            {home.links.map((link) => (
+              <a href={link.url}>{link.label}</a>
+            ))}
+          </nav>
+        )
+      }
       {
         startHere && (
           <p class="start label" data-enter style="--i: 1">
@@ -130,6 +139,21 @@ rest.forEach((p, index) => {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-size: 15px;
+  }
+  .links a {
+    padding: 6px 0; /* a comfortable tap height */
+    color: var(--muted);
+  }
+  .links a:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .start {
     margin: 0;
     font-size: 13px;
@@ -181,7 +205,11 @@ rest.forEach((p, index) => {
     gap: 6px;
   }
   .about h2 {
-    font-size: 20px;
+    font-family: var(--font-title);
+    font-weight: var(--title-weight);
+    font-stretch: 100%;
+    letter-spacing: var(--title-tracking);
+    font-size: 18px;
   }
   .about p {
     margin: 0;

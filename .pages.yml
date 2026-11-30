@@ -154,6 +154,28 @@ content:
         label: Intro
         description: '"By" and your name are added after this.'
         required: true
+      - name: byline
+        type: text
+        label: After your name
+        description: Optional. Follows "By" and your name. No full stop; it is added for you.
+      - name: links
+        type: object
+        label: Links under the intro
+        description: Shown in this order. Leave empty to hide the row.
+        list: true
+        fields:
+          - name: label
+            type: string
+            label: Link text
+            required: true
+          - name: url
+            type: string
+            label: Address
+            description: 'A web address, or mailto: followed by an email address.'
+            required: true
+            pattern:
+              regex: '^(https?://\S+|mailto:\S+@\S+)$'
+              message: 'Start with https:// or mailto:'
       - name: startHere
         type: string
         label: '"New here? Start with" post'

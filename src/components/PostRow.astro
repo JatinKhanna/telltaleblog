@@ -10,12 +10,12 @@ const { post } = Astro.props;
 const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
 ---
 
-<a class="entry" href={post.href} data-kind={post.kind} data-reveal>
+<a class:list={['entry', { plain: !post.thumbnail }]} href={post.href} data-kind={post.kind} data-reveal>
   <time class="entry-date label" datetime={post.date.toISOString()}>{shortDate}</time>
-  <Thumb src={post.thumbnail} width={160} />
+  {post.thumbnail && <Thumb src={post.thumbnail} width={160} />}
   <span class="entry-text">
     <span class="entry-title"><span class="grow">{post.title}</span></span>
-    <span class="entry-dek">{post.dek}</span>
+    {post.dek && <span class="entry-dek">{post.dek}</span>}
   </span>
   <span class="entry-meta label">
     <span class={post.kind === "Note" ? "kind-note" : "kind-essay"}>{post.kind}</span><span>{post.minutes} min</span>
@@ -29,6 +29,10 @@ const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month:
     gap: 24px;
     align-items: center;
     padding: 20px 0;
+  }
+  /* No image, no tile: the text takes the space. */
+  .plain {
+    grid-template-columns: minmax(0, 80px) minmax(0, 1fr) minmax(0, 150px);
   }
   .entry[hidden] {
     display: none;
@@ -49,11 +53,10 @@ const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month:
     gap: 6px;
   }
   .entry-title {
-    font-family: var(--font-heading);
-    font-weight: var(--heading-weight);
-    font-stretch: var(--heading-stretch);
-    letter-spacing: var(--heading-tracking);
-    font-size: 20px;
+    font-family: var(--font-title);
+    font-weight: var(--title-weight);
+    letter-spacing: var(--title-tracking);
+    font-size: 18px;
     line-height: 1.3;
     color: var(--ink);
   }
@@ -82,8 +85,11 @@ const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month:
     .entry :global(.thumb-frame) {
       grid-row: span 2;
     }
+    .plain {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .entry-meta {
-      grid-column: 2;
+      grid-column: -2;
       justify-content: flex-start;
     }
   }

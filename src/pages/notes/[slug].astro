@@ -39,7 +39,7 @@ const older = index >= 0 ? all[index + 1] : undefined;
 const firstName = site.author.split(' ')[0];
 ---
 
-<Base title={title} description={dek} image={note.data.thumbnail ?? image} type="article" published={date}>
+<Base title={title} description={dek || undefined} image={note.data.thumbnail ?? image} type="article" published={date}>
   <div class="column">
     <article class="note">
       <p class="meta" data-enter>

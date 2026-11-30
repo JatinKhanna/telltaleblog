@@ -1,6 +1,6 @@
 ---
-// The latest post, large, at the top of the home page. Without an image it becomes a
-// full-width panel in the opposite colour of the page, so there is never a big empty tile.
+// The latest post. With an image: an outlined card, image on the left, title first and the date line
+// underneath; on phones the image goes on top. Without one: a panel in the opposite colour of the page.
 import { Image } from 'astro:assets';
 import type { PostSummary } from '../lib/posts';
 
@@ -22,7 +22,7 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
             src={post.image}
             alt=""
             widths={[400, 640, 960, 1280]}
-            sizes="(max-width: 760px) calc(100vw - 40px), 620px"
+            sizes="(max-width: 760px) calc(100vw - 40px), 390px"
             loading="eager"
             fetchpriority="high"
           />
@@ -30,15 +30,15 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
       )
     }
     <span class="text">
+      <h2><span class="grow">{post.title}</span></h2>
+      {post.dek && <span class="dek">{post.dek}</span>}
       <span class="meta label">
         <span>Latest</span>
         <span class={post.kind === 'Note' ? 'kind-note' : 'kind-essay'}>{post.kind}</span>
         <time datetime={post.date.toISOString()}>{date}</time>
         <span>{post.minutes} min</span>
       </span>
-      <h2><span class="grow">{post.title}</span></h2>
-      <span class="dek">{post.dek}</span>
-      <span class="read label">Read the {post.kind.toLowerCase()} <span class="arrow">→</span></span>
+      {!post.image && <span class="read label">Read the {post.kind.toLowerCase()} <span class="arrow">→</span></span>}
     </span>
   </a>
 </section>
@@ -46,36 +46,38 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
 <style>
   .feature {
     display: grid;
-    gap: 32px;
-    align-items: center;
     margin-bottom: 40px;
-  }
-  .with-image {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    border-radius: var(--radius-lg);
+    overflow: clip;
   }
   .text-only {
-    padding: 64px 56px;
     background: var(--panel);
-    border-radius: var(--radius-lg);
     --ink: var(--panel-ink);
     --body: var(--panel-body);
     --muted: var(--panel-muted);
     --link: var(--panel-link);
     --note: var(--panel-note);
   }
-  .text-only .text {
-    max-width: 760px;
+  .text-only .meta {
+    order: -1;
   }
-  .text-only h2 {
-    font-size: 42px;
+  .with-image {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+    border: 1px solid color-mix(in srgb, var(--line) 60%, var(--bg));
+  }
+  :global([data-theme='dark']) .with-image {
+    border-color: var(--track);
+  }
+  .with-image .text {
+    min-height: 264px;
+  }
+  .with-image h2 {
+    font-size: 34px;
   }
   .frame {
     position: relative;
     display: block;
-    aspect-ratio: 3 / 2;
     overflow: clip; /* not hidden: that would become the scroller the drift follows */
-    border-radius: var(--radius-lg);
-    background: var(--card);
   }
   .image {
     position: absolute;
@@ -109,7 +111,10 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
   .text {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 14px;
+    max-width: 872px;
+    padding: 42px clamp(28px, 4.6vw, 56px);
   }
   .meta {
     display: flex;
@@ -119,7 +124,7 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
     color: var(--muted);
   }
   h2 {
-    font-size: 36px;
+    font-size: 42px;
     line-height: 1.12;
     text-wrap: balance;
     color: var(--ink);
@@ -137,13 +142,18 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
   @media (max-width: 760px) {
     .with-image {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
     }
-    .text-only {
-      padding: 32px 24px;
+    .with-image .text {
+      min-height: 0;
+    }
+    .frame {
+      aspect-ratio: 3 / 2;
+    }
+    .text {
+      padding: 22px 24px;
     }
     h2,
-    .text-only h2 {
+    .with-image h2 {
       font-size: 28px;
     }
   }

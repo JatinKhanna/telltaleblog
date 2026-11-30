@@ -13,7 +13,7 @@ const essays = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      dek: z.string(),
+      dek: z.string().default(''), // may be empty; then nothing is shown
       date: z.coerce.date(),
       tags,
       cover: image().optional(),
@@ -27,7 +27,7 @@ const notes = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      dek: z.string(),
+      dek: z.string().default(''), // may be empty; then nothing is shown
       date: z.coerce.date(),
       tags,
       image: image().optional(), // one optional figure, shown after the text
@@ -47,6 +47,8 @@ const pages = defineCollection({
     z.object({
       headline: z.string(),
       intro: z.string(),
+      byline: z.string().optional(),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       startHere: z.string().optional(),
       photo: image().optional(),
       about: z.string(),

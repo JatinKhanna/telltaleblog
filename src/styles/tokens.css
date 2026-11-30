@@ -16,7 +16,7 @@
   --line: #c2c9cc;
   --track: #c2c9cc;
   --card: #edeff0;
-  /* Latest post without an image. Always the opposite of the page, so it stands out in both themes. */
+  /* Latest post. Always the opposite of the page, so it stands out in both themes. */
   --panel: #191b1c;
   --panel-ink: #edeff0;
   --panel-body: #c2c9cc;
@@ -37,6 +37,11 @@
   --font-label: var(--font-ui);
 
   --heading-stretch: 120%;
+  /* Smaller titles on the home page: the reading font, so the display font stays special. */
+  --font-title: var(--font-serif);
+  --title-weight: 600;
+  --title-tracking: -0.01em;
+
   --heading-weight: 500;
   --heading-tracking: -0.035em;
   --label-stretch: 87%;
