@@ -47,6 +47,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  font-family: var(--font-heading);
   font-weight: var(--heading-weight);
   font-stretch: var(--heading-stretch);
   letter-spacing: var(--heading-tracking);

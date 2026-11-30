@@ -1,16 +1,11 @@
 ---
-// Self-hosted variable fonts, Latin subset only (the site is in English).
-// Archivo's file carries both the weight and width axes; Lora carries weight.
-import archivoNormal from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
-import archivoItalic from '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2?url';
-import loraNormal from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url';
-import loraItalic from '@fontsource-variable/lora/files/lora-latin-wght-italic.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { fontCss, fontPreloads } from '../fonts';
 import { site } from '../site.config';
 
 interface Props {
@@ -29,24 +24,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const ogPath = image ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : '/og-default.png';
 const ogImage = new URL(ogPath, Astro.site);
-
-// The packages have no Latin-only stylesheets, so the faces are declared here.
-const latin =
-  'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
-const faces: [string, string, string, string, string?][] = [
-  ['Archivo Variable', 'normal', archivoNormal, '100 900', '62% 125%'],
-  ['Archivo Variable', 'italic', archivoItalic, '100 900', '62% 125%'],
-  ['Lora Variable', 'normal', loraNormal, '400 700'],
-  ['Lora Variable', 'italic', loraItalic, '400 700'],
-];
-const fontFaces = faces
-  .map(
-    ([family, style, url, weight, stretch]) =>
-      `@font-face{font-family:'${family}';font-style:${style};font-display:swap;font-weight:${weight};` +
-      (stretch ? `font-stretch:${stretch};` : '') +
-      `src:url(${url}) format('woff2-variations');unicode-range:${latin}}`,
-  )
-  .join('');
 ---
 
 <!doctype html>
@@ -59,9 +36,8 @@ const fontFaces = faces
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={archivoNormal} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={loraNormal} as="font" type="font/woff2" crossorigin />
-    <style is:inline set:html={fontFaces} />
+    {fontPreloads.map(({ href, type }) => <link rel="preload" href={href} as="font" type={type} crossorigin />)}
+    <style is:inline set:html={fontCss} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="author" content={site.author} />

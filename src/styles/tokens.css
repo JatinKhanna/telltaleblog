@@ -22,9 +22,11 @@
   --highlight: #fbcb03;
   --on-highlight: #191b1c;
 
-  /* Type: Archivo (headings, UI, labels) + Lora (reading text). */
+  /* Type. Archivo for UI and labels. Heading font, reading font and text size are chosen in
+     Pages CMS; src/fonts.ts overrides the defaults below. */
   --font-ui: 'Archivo Variable', 'Archivo', -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Lora Variable', 'Lora', Georgia, serif;
+  --font-heading: var(--font-ui);
   --font-label: var(--font-ui);
 
   --heading-stretch: 120%;

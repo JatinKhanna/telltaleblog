@@ -80,7 +80,8 @@ grey ramp #EDEFF0 → #191B1C. (Revised 28 Nov 2026; replaces the original blue 
 
 #FB4F03 is only 3.4:1 on white, so it is never used for text in light mode.
 
-Type (revised 28 Nov 2026):
+Type (revised 28 Nov 2026). These are the defaults: heading font, reading font and reading size
+can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
 - Headings: Archivo at width 120%, weight 500, letter-spacing -0.035em. H1 essay 42px (34px under
   760px), home hero 46px (34px), note H1 32px (28px), H2 26px. Logo name weight 700.
 - UI text (meta lines, buttons, Contents): Archivo at normal width.

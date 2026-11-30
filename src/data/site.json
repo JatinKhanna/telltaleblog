@@ -3,5 +3,8 @@
   "author": "Jatin Khanna",
   "description": "Essays and short notes from a petrolhead on design, culture, products and much more. ",
   "newsletterName": "Slow News",
-  "newsletterAction": "https://substack.com/@jatinkhanna1"
+  "newsletterAction": "https://substack.com/@jatinkhanna1",
+  "headingFont": "Archivo Wide",
+  "readingFont": "Lora",
+  "textSize": "16"
 }

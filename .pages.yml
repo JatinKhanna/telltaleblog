@@ -8,6 +8,12 @@ media:
     output: ../../media
     extensions: [jpg, jpeg, png, webp, avif]
     rename: safe
+  - name: fonts
+    label: Fonts
+    input: src/font-files
+    output: src/font-files
+    extensions: [woff2, woff, ttf, otf]
+    rename: safe
 
 components:
   title:
@@ -211,6 +217,69 @@ content:
         pattern:
           regex: '^https://\S+$'
           message: Start with https://
+      # Keep these choices in step with src/fonts.ts.
+      - name: headingFont
+        type: select
+        label: Heading font
+        description: Site name, headlines and post titles.
+        required: true
+        options:
+          values: [Archivo Wide, Archivo, Archivo Narrow, Bricolage Grotesque, Hanken Grotesk, Newsreader, Lora, Google Font, Uploaded font]
+      - name: headingGoogleFont
+        type: string
+        label: Heading font – Google Font name
+        description: Used only when the heading font is "Google Font". Spell it exactly as on fonts.google.com, such as Space Grotesk.
+        pattern:
+          regex: '^[A-Za-z0-9 ]+$'
+          message: Letters, numbers and spaces only
+      - name: headingFontFile
+        type: file
+        label: Heading font – file
+        description: Used only when the heading font is "Uploaded font". This repository is public, so only upload fonts whose licence allows sharing.
+        options:
+          media: fonts
+      - name: readingFont
+        type: select
+        label: Reading font
+        description: Summaries, essays and notes.
+        required: true
+        options:
+          values: [Lora, Newsreader, Literata, Source Serif 4, Archivo, Hanken Grotesk, Google Font, Uploaded font]
+      - name: readingGoogleFont
+        type: string
+        label: Reading font – Google Font name
+        description: Used only when the reading font is "Google Font". Spell it exactly as on fonts.google.com, such as Merriweather.
+        pattern:
+          regex: '^[A-Za-z0-9 ]+$'
+          message: Letters, numbers and spaces only
+      - name: readingFontFile
+        type: file
+        label: Reading font – file
+        description: Used only when the reading font is "Uploaded font". Only upload fonts whose licence allows sharing.
+        options:
+          media: fonts
+      - name: readingItalicFile
+        type: file
+        label: Reading font – italic file
+        description: Optional. Without it, browsers slant the regular font.
+        options:
+          media: fonts
+      - name: readingBoldFile
+        type: file
+        label: Reading font – bold file
+        description: Optional. Not needed for a variable font.
+        options:
+          media: fonts
+      - name: textSize
+        type: select
+        label: Reading text size
+        required: true
+        options:
+          values:
+            - { value: '16', label: Standard (16) }
+            - { value: '17', label: Medium (17) }
+            - { value: '18', label: Large (18) }
+            - { value: '20', label: Extra large (20) }
 
 settings:
   content:

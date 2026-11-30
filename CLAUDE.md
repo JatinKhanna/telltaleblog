@@ -19,8 +19,11 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
   `src/data/site.json`, change `.pages.yml` too. Home page text is in `src/content/pages/home.json`;
   uploaded images go in `src/media/` and are written as `../../media/…`.
 - Plain CSS with custom properties in `src/styles/tokens.css`. No Tailwind, no UI library.
-- Fonts self-hosted with @fontsource-variable, Latin subset only: Archivo (headings at 120% width,
-  UI text, and small labels at 87% width) and Lora (reading text). No monospace font.
+- Fonts self-hosted with @fontsource-variable, Latin subset only. Archivo for UI text and small
+  labels (87% width). Heading font, reading font and text size are chosen in Pages CMS from the list in
+  `src/fonts.ts`; keep that list in step with `.pages.yml`. Defaults: Archivo at 120% width, Lora, 16px.
+  "Google Font" and "Uploaded font" (`src/custom-fonts.ts`, files in `src/font-files/`) use Astro's fonts.
+  No monospace font.
 - Integrations: @astrojs/mdx, @astrojs/rss, @astrojs/sitemap. Add nothing else without asking.
 - Deploy target: Vercel (static).
 
