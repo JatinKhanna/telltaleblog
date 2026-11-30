@@ -15,8 +15,7 @@ const action = site.newsletter.action || undefined;
   variant === 'essay' ? (
     <section class="signup essay" aria-label="Newsletter">
       <p class="lede">
-        Thanks for reading. I'm Jatin, I design vehicle interfaces, and I send new essays and notes once a month.{' '}
-        <a href={site.portfolio}>More about me ↗</a>
+        Thanks for reading. I'm Jatin, I design vehicle interfaces, and I send new essays and notes once a month.
       </p>
       <form class="form" action={action} method="post">
         <label for={inputId}>Email address</label>
@@ -86,11 +85,6 @@ const action = site.newsletter.action || undefined;
     font-size: var(--prose-size);
     line-height: 1.55;
     color: var(--body);
-  }
-  .lede a {
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .form {
     display: flex;

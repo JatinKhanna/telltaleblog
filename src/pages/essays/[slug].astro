@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { essay } = Astro.props;
-const { title, dek, date, topic, cover } = essay.data;
+const { title, dek, date, tags, cover } = essay.data;
 const { Content, headings } = await render(essay);
 const minutes = readingMinutes(essay.body);
 const href = `/essays/${essay.id}/`;
@@ -60,7 +60,7 @@ const href = `/essays/${essay.id}/`;
 
     <SignupCard variant="essay" />
 
-    <KeepReading currentHref={href} topic={topic} />
+    <KeepReading currentHref={href} tags={tags} />
   </div>
 </Base>
 

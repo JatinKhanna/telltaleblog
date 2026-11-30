@@ -11,8 +11,7 @@ A standalone blog with two kinds of post:
 | Images | Cover + figures | One optional image |
 | Page extras | Reading-progress bar, contents, signup at the end | None |
 
-The author's portfolio lives at https://www.jatinkhanna.in/ and is linked from About, the essay
-sign-off and the footer. It is NOT in the main navigation.
+The site does not link to the author's portfolio (revised 30 Nov 2026).
 
 ## 2. Pages
 
@@ -33,7 +32,7 @@ Essay frontmatter:
 title: string            # required
 dek: string              # one-line summary, required
 date: 2026-12-01         # required
-topic: HMI | Systems | Mobility   # required
+tags: [HMI, Culture]     # optional, free-form
 cover: ./cover.jpg       # optional; image used on the essay page
 thumbnail: ./thumb.jpg   # optional; 3:2 image for lists. Falls back to cover, then to a plain tile
 draft: false             # drafts are excluded from build
@@ -92,9 +91,9 @@ Type (revised 28 Nov 2026):
 
 ## 5. Components
 
-- `Header` — logo mark (gauge SVG from the reference) + "Glance Time", nav: Writing, About,
-  theme toggle (44×44 button, sun/moon icon).
-- `Footer` — "© {year} Glance Time · Jatin Khanna", RSS, Portfolio ↗.
+- `Header` — logo mark (gauge SVG from the reference) + "Glance Time", theme toggle (44×44 button, no border,
+  sun/moon icon). No navigation links and no divider lines anywhere (revised 30 Nov 2026).
+- `Footer` — "© {year} Glance Time · Jatin Khanna", RSS.
 - `PostRow` — home list row: date | 3:2 thumbnail (160px) | title + dek | type + read time.
   Under 760px: thumbnail 96px left, date hidden, meta under the title.
 - `SignupCard` — tinted card, heading "Found something useful so far?", one line, email input +
@@ -103,7 +102,7 @@ Type (revised 28 Nov 2026):
   appears once, after the footnotes, worded "Thanks for reading…".
 - `ProgressRail` — essays only (see §6).
 - `Contents` — `<details>` closed by default, built from the essay's H2s.
-- `KeepReading` — two related posts with 112px thumbnails (same topic first, then newest).
+- `KeepReading` — two related posts with 112px thumbnails (most shared tags first, then newest).
 - `Method` — MDX component (§3).
 
 ## 6. Behaviour

@@ -1,16 +1,18 @@
 ---
-// Two related posts: same topic first, then newest.
+// Two related posts: most shared tags first, then newest.
 import Thumb from './Thumb.astro';
-import { getAllPosts } from '../lib/posts';
+import { getAllPosts, type PostSummary } from '../lib/posts';
 
 interface Props {
   currentHref: string;
-  topic: string;
+  tags: string[];
 }
 
-const { currentHref, topic } = Astro.props;
+const { currentHref, tags } = Astro.props;
 const others = (await getAllPosts()).filter((p) => p.href !== currentHref);
-const picks = [...others.filter((p) => p.topic === topic), ...others.filter((p) => p.topic !== topic)].slice(0, 2);
+const wanted = new Set(tags.map((t) => t.toLowerCase()));
+const shared = (p: PostSummary) => p.tags.filter((t) => wanted.has(t.toLowerCase())).length;
+const picks = others.sort((a, b) => shared(b) - shared(a)).slice(0, 2); // stable sort: ties stay newest first
 ---
 
 {

@@ -84,7 +84,6 @@ posts.forEach((p, index) => {
         <div class="stack">
           <h2>About</h2>
           {about.map((p) => <p>{p}</p>)}
-          <a class="label work" href={site.portfolio}>{home.portfolioLabel} ↗</a>
         </div>
       </div>
       {
@@ -103,7 +102,7 @@ posts.forEach((p, index) => {
 
 <style>
   .hero {
-    padding: 72px 0 40px;
+    padding: 20px 0 40px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -138,7 +137,6 @@ posts.forEach((p, index) => {
   }
   .year {
     padding: 12px 0;
-    border-bottom: 1px solid var(--ink);
     font-size: 13px;
     font-weight: 400;
     color: var(--muted);
@@ -148,7 +146,6 @@ posts.forEach((p, index) => {
   }
   .about {
     padding: 48px 0;
-    border-top: 1px solid var(--line);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 32px 64px;
@@ -186,11 +183,6 @@ posts.forEach((p, index) => {
     line-height: var(--prose-leading);
     color: var(--body);
   }
-  .work {
-    padding-top: 4px;
-    font-size: 13px;
-    color: var(--link);
-  }
   .elsewhere {
     gap: 10px;
   }
@@ -204,7 +196,7 @@ posts.forEach((p, index) => {
   }
   @media (max-width: 760px) {
     .hero {
-      padding-top: 48px;
+      padding-top: 12px;
     }
     h1 {
       font-size: 34px;

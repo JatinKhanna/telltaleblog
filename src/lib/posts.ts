@@ -12,7 +12,7 @@ export interface PostSummary {
   title: string;
   dek: string;
   date: Date;
-  topic: string;
+  tags: string[];
   minutes: number;
   thumbnail?: ImageMetadata;
 }
@@ -53,7 +53,7 @@ export async function getAllPosts(): Promise<PostSummary[]> {
       title: e.data.title,
       dek: e.data.dek,
       date: e.data.date,
-      topic: e.data.topic,
+      tags: e.data.tags,
       minutes: readingMinutes(e.body),
       thumbnail: e.data.thumbnail ?? e.data.cover,
     })),
@@ -64,7 +64,7 @@ export async function getAllPosts(): Promise<PostSummary[]> {
       title: n.data.title,
       dek: n.data.dek,
       date: n.data.date,
-      topic: n.data.topic,
+      tags: n.data.tags,
       minutes: readingMinutes(n.body),
       thumbnail: n.data.thumbnail ?? n.data.image,
     })),

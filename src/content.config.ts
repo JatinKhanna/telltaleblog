@@ -2,7 +2,11 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const topic = z.enum(['HMI', 'Systems', 'Mobility']);
+// Free-form, typed in Pages CMS. Blank boxes and repeats are dropped.
+const tags = z
+  .array(z.string().nullable())
+  .nullish()
+  .transform((list) => [...new Set((list ?? []).map((t) => t?.trim() ?? '').filter(Boolean))]);
 
 const essays = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/essays' }),
@@ -11,7 +15,7 @@ const essays = defineCollection({
       title: z.string(),
       dek: z.string(),
       date: z.coerce.date(),
-      topic,
+      tags,
       cover: image().optional(),
       thumbnail: image().optional(),
       draft: z.boolean().default(false),
@@ -25,7 +29,7 @@ const notes = defineCollection({
       title: z.string(),
       dek: z.string(),
       date: z.coerce.date(),
-      topic,
+      tags,
       image: image().optional(), // one optional figure, shown after the text
       imageAlt: z.string().optional(),
       caption: z.string().optional(),
@@ -46,7 +50,6 @@ const pages = defineCollection({
       startHere: z.string().optional(),
       photo: image().optional(),
       about: z.string(),
-      portfolioLabel: z.string(),
       elsewhere: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     }),
 });

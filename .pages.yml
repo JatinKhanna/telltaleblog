@@ -26,12 +26,11 @@ components:
     required: true
     options:
       format: yyyy-MM-dd
-  topic:
-    type: select
-    label: Topic
-    required: true
-    options:
-      values: [HMI, Systems, Mobility]
+  tags:
+    type: string
+    label: Tags
+    description: Optional. Type your own, one per box, such as HMI or Culture. Use the same spelling each time.
+    list: true
   thumbnail:
     type: image
     label: Thumbnail
@@ -51,7 +50,7 @@ content:
       template: '{primary}.mdx'
       field: create
     view:
-      fields: [title, date, topic, draft]
+      fields: [title, date, tags, draft]
       primary: title
       sort: [date, title]
       search: [title, dek]
@@ -62,7 +61,7 @@ content:
       - { name: title, component: title }
       - { name: dek, component: dek }
       - { name: date, component: date }
-      - { name: topic, component: topic }
+      - { name: tags, component: tags }
       - name: cover
         type: image
         label: Cover image
@@ -85,7 +84,7 @@ content:
       template: '{primary}.md'
       field: create
     view:
-      fields: [title, date, topic, draft]
+      fields: [title, date, tags, draft]
       primary: title
       sort: [date, title]
       search: [title, dek]
@@ -96,7 +95,7 @@ content:
       - { name: title, component: title }
       - { name: dek, component: dek }
       - { name: date, component: date }
-      - { name: topic, component: topic }
+      - { name: tags, component: tags }
       - name: image
         type: image
         label: Image
@@ -165,10 +164,6 @@ content:
         label: About
         description: Leave a blank line between paragraphs. {name} becomes the site name.
         required: true
-      - name: portfolioLabel
-        type: string
-        label: Portfolio link text
-        required: true
       - name: elsewhere
         type: object
         label: Elsewhere links
@@ -205,13 +200,6 @@ content:
         label: Description
         description: Shown in search results, shared links and RSS.
         required: true
-      - name: portfolio
-        type: string
-        label: Portfolio address
-        required: true
-        pattern:
-          regex: '^https?://\S+$'
-          message: Start with https://
       - name: newsletterName
         type: string
         label: Newsletter name

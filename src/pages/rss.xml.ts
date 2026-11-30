@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
       description: p.dek,
       pubDate: p.date,
       link: p.href,
-      categories: [p.kind, p.topic],
+      categories: [p.kind, ...p.tags],
     })),
     customData: '<language>en-in</language>',
   });
