@@ -42,13 +42,13 @@ rest.forEach((p, index) => {
 <Base>
   <div class="wrap">
     <section class="hero">
-      <h1>{home.headline}</h1>
-      <p class="lede">
+      <h1 data-enter>{home.headline}</h1>
+      <p class="lede" data-enter style="--i: 1">
         {home.intro} By <a href="#about">{site.author}</a>.
       </p>
       {
         startHere && (
-          <p class="start label">
+          <p class="start label" data-enter style="--i: 1">
             New here? Start with <a href={startHere.href}>{startLabel}&nbsp;→</a>
           </p>
         )
@@ -76,7 +76,7 @@ rest.forEach((p, index) => {
       }
     </section>
 
-    <section id="about" class="about">
+    <section id="about" class="about" data-reveal>
       <div class="bio">
         {
           home.photo ? (

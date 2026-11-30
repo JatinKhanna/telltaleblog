@@ -10,11 +10,11 @@ const { post } = Astro.props;
 const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
 ---
 
-<a class="entry" href={post.href} data-kind={post.kind}>
+<a class="entry" href={post.href} data-kind={post.kind} data-reveal>
   <time class="entry-date label" datetime={post.date.toISOString()}>{shortDate}</time>
   <Thumb src={post.thumbnail} width={160} />
   <span class="entry-text">
-    <span class="entry-title">{post.title}</span>
+    <span class="entry-title"><span class="grow">{post.title}</span></span>
     <span class="entry-dek">{post.dek}</span>
   </span>
   <span class="entry-meta label">
@@ -38,7 +38,7 @@ const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month:
     color: var(--muted);
   }
   .entry :global(.thumb) {
-    transition: transform 0.3s ease;
+    transition: transform 0.7s var(--ease);
   }
   .entry:hover :global(.thumb) {
     transform: scale(1.03);
@@ -56,11 +56,6 @@ const shortDate = post.date.toLocaleDateString('en-GB', { day: '2-digit', month:
     font-size: 20px;
     line-height: 1.3;
     color: var(--ink);
-  }
-  .entry:hover .entry-title {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
   }
   .entry-dek {
     font-family: var(--font-serif);

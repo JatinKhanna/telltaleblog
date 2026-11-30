@@ -132,6 +132,11 @@ Home filter
   stays after the 3rd visible row (or after the last if fewer).
 - Without JavaScript, all posts show and the buttons are hidden.
 
+Motion (30 Nov 2026)
+- Taken from the portfolio, in CSS instead of GSAP (`src/styles/motion.css`): opening stagger, blocks
+  settling on scroll, growing title rules, arrow nudge, image drift, logo needle sweep, theme curtain,
+  sliding filter marker. All of it is off under `prefers-reduced-motion`.
+
 ## 7. SEO and sharing
 
 - Per-page `<title>`, meta description (the dek), canonical URL, Open Graph + Twitter tags.

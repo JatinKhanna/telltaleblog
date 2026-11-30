@@ -35,17 +35,17 @@ const href = `/essays/${essay.id}/`;
 
     <article id="essay">
       <header class="intro">
-        <p class="meta">
+        <p class="meta" data-enter>
           <span class="kind-essay">Essay</span> · {minutes} min read · <time datetime={date.toISOString()}>{formatDate(date)}</time>
         </p>
-        <h1>{title}</h1>
-        <p class="dek">{dek}</p>
-        <p class="meta">By {site.author}</p>
+        <h1 data-enter style="--i: 1">{title}</h1>
+        <p class="dek" data-enter style="--i: 2">{dek}</p>
+        <p class="meta" data-enter style="--i: 3">By {site.author}</p>
       </header>
 
       {
         cover && (
-          <figure class="cover">
+          <figure class="cover" data-enter style="--i: 3">
             <Image src={cover} alt="" width={1360} loading="eager" fetchpriority="high" />
           </figure>
         )

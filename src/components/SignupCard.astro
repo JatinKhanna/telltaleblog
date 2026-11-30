@@ -13,7 +13,7 @@ const action = site.newsletter.action || undefined;
 
 {
   variant === 'essay' ? (
-    <section class="signup essay" aria-label="Newsletter">
+    <section class="signup essay" data-reveal aria-label="Newsletter">
       <p class="lede">
         Thanks for reading. I'm Jatin, I design vehicle interfaces, and I send new essays and notes once a month.
       </p>
@@ -26,7 +26,7 @@ const action = site.newsletter.action || undefined;
       </form>
     </section>
   ) : (
-    <form id="subscribe" class="signup home" action={action} method="post">
+    <form id="subscribe" class="signup home" data-reveal action={action} method="post">
       <div class="copy">
         <h3>Found something useful so far?</h3>
         <p class="lede">
@@ -41,7 +41,7 @@ const action = site.newsletter.action || undefined;
         <div class="row">
           <input id={inputId} name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
           <button type="submit" class="label">
-            Subscribe →
+            Subscribe <span class="arrow">→</span>
           </button>
         </div>
         <a class="rss label" href="/rss.xml">

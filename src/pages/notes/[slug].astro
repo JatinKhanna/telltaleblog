@@ -42,11 +42,11 @@ const firstName = site.author.split(' ')[0];
 <Base title={title} description={dek} image={note.data.thumbnail ?? image} type="article" published={date}>
   <div class="column">
     <article class="note">
-      <p class="meta">
+      <p class="meta" data-enter>
         <span class="kind-note">Note</span> · {minutes} min read · <time datetime={date.toISOString()}>{formatDate(date)}</time>
       </p>
-      <h1>{title}</h1>
-      <div class="prose">
+      <h1 data-enter style="--i: 1">{title}</h1>
+      <div class="prose" data-enter style="--i: 2">
         <Content />
         {
           image && (
@@ -75,16 +75,16 @@ const firstName = site.author.split(' ')[0];
         <nav class="pager" aria-label="More writing">
           {older ? (
             <a href={older.href}>
-              <span class="dir">← Older</span>
-              <b>{older.title}</b>
+              <span class="dir"><span class="arrow arrow-back">←</span> Older</span>
+              <b><span class="grow">{older.title}</span></b>
             </a>
           ) : (
             <span />
           )}
           {newer && (
             <a class="newer" href={newer.href}>
-              <span class="dir">Newer →</span>
-              <b>{newer.title}</b>
+              <span class="dir">Newer <span class="arrow">→</span></span>
+              <b><span class="grow">{newer.title}</span></b>
             </a>
           )}
         </nav>
@@ -154,11 +154,6 @@ const firstName = site.author.split(' ')[0];
     letter-spacing: var(--heading-tracking);
     font-size: 16px;
     line-height: 1.3;
-  }
-  .pager a:hover b {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
   }
   @media (max-width: 760px) {
     .column {

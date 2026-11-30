@@ -46,6 +46,20 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 && h.slug !== 'fo
   .sign::before {
     content: '+';
   }
+  /* Opens smoothly where the browser can animate to its natural height. */
+  .contents {
+    interpolate-size: allow-keywords;
+  }
+  .contents::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.34s var(--ease),
+      content-visibility 0.34s allow-discrete;
+  }
+  .contents[open]::details-content {
+    height: auto;
+  }
   details[open] .sign::before {
     content: '−';
   }

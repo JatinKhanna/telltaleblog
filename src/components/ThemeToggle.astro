@@ -29,11 +29,30 @@
     }
     btn.hidden = false;
     sync();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    function apply(next) {
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       sync();
+    }
+    var switching = false;
+    btn.addEventListener('click', function () {
+      if (switching) return;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(next);
+      switching = true;
+      var curtain = document.createElement('div');
+      curtain.className = 'curtain';
+      curtain.style.background = next === 'dark' ? '#191b1c' : '#ffffff';
+      document.body.append(curtain);
+      requestAnimationFrame(function () {
+        curtain.classList.add('down'); // pull it over the page
+        setTimeout(function () {
+          apply(next); // change underneath
+          curtain.classList.remove('down');
+          curtain.classList.add('away'); // and let it go
+          setTimeout(function () { curtain.remove(); switching = false; }, 360);
+        }, 350);
+      });
     });
   })();
 </script>

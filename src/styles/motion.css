@@ -1,0 +1,140 @@
+/* Motion, carried over from the portfolio: one easing curve, small distances, nothing that loops.
+   CSS only. The theme toggle and the filter add a little in their own scripts.
+   Reduced motion is handled once, at the end of global.css: everything simply shows. */
+
+:root {
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from, 12px));
+  }
+}
+
+/* The opening: blocks arrive in reading order. Set the order with style="--i: n". */
+[data-enter] {
+  animation: enter 0.55s var(--ease) both;
+  animation-delay: calc(0.04s + var(--i, 0) * 0.08s);
+}
+
+/* Scrolling: blocks settle as they come up the screen. Older browsers just show them. */
+@supports (animation-timeline: view()) {
+  @media screen {
+    [data-reveal] {
+      /* Longhands on purpose: the CSS minifier folds a timeline into the animation shorthand, which
+         browsers reject. */
+      animation-name: enter;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+      --from: 20px;
+    }
+  }
+}
+
+/* Title rule that grows from the left. Flat colour; the gradient is only how CSS draws it. */
+.grow {
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.34s var(--ease);
+}
+
+.arrow {
+  display: inline-block;
+  transition: translate 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  a:hover .grow {
+    background-size: 100% 1px;
+  }
+  :is(a, button):hover .arrow {
+    translate: 4px 0;
+  }
+  :is(a, button):hover .arrow-back {
+    translate: -4px 0;
+  }
+}
+
+a:focus-visible .grow {
+  background-size: 100% 1px;
+}
+
+a {
+  transition: color 0.2s var(--ease);
+}
+
+button {
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    scale 0.2s var(--ease);
+}
+
+button:active {
+  scale: 0.96;
+}
+
+/* Logo: the needle sweeps the dial and settles, like a cluster at ignition. */
+@keyframes sweep {
+  0% {
+    transform: rotate(-114deg);
+  }
+  50% {
+    transform: rotate(36deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.needle {
+  transform-origin: 11px 15px;
+}
+
+.home .needle {
+  animation: sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+}
+
+@media (hover: hover) {
+  .brand:hover .needle {
+    animation: sweep-again 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes sweep-again {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-114deg);
+  }
+  70% {
+    transform: rotate(36deg);
+  }
+}
+
+/* Theme change: a panel of the incoming background passes over the page. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.curtain.down {
+  transform: scaleY(1);
+  transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.curtain.away {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+}

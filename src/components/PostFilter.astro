@@ -8,6 +8,7 @@ const filters = [
 ---
 
 <div class="filter" role="group" aria-label="Show" data-filter hidden>
+  <span class="indicator" aria-hidden="true"></span>
   {
     filters.map((f, i) => (
       <button type="button" class="label" data-kind={f.kind} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -25,7 +26,16 @@ const filters = [
     if (!group || !list) return;
     var buttons = group.querySelectorAll('button');
     var signup = list.querySelector('#subscribe');
+    var indicator = group.querySelector('.indicator');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
     var SIGNUP_AFTER = 3;
+
+    // Slide the marker under the chosen button.
+    function mark() {
+      var on = group.querySelector('[aria-pressed="true"]');
+      indicator.style.width = on.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    }
 
     function apply(kind) {
       var visible = [];
@@ -54,6 +64,14 @@ const filters = [
       buttons.forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-kind') === kind ? 'true' : 'false');
       });
+      mark();
+      if (still.matches) return;
+      visible.forEach(function (el, i) {
+        el.animate(
+          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 320, delay: Math.min(i, 6) * 40, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' }
+        );
+      });
     }
 
     buttons.forEach(function (b) {
@@ -62,6 +80,9 @@ const filters = [
       });
     });
     group.hidden = false;
+    mark();
+    window.addEventListener('resize', mark);
+    if (document.fonts) document.fonts.ready.then(mark);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initFilter);
@@ -72,18 +93,32 @@ const filters = [
 
 <style>
   .filter {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 0 16px;
+    width: fit-content;
+    margin: 8px 0 16px;
+    background: var(--card);
+    border-radius: var(--radius-full);
   }
   .filter[hidden] {
     display: none;
   }
+  .indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--ink);
+    border-radius: var(--radius-full);
+    transition:
+      transform 0.34s var(--ease),
+      width 0.34s var(--ease);
+  }
   button {
+    position: relative;
     height: 40px;
     padding: 0 18px;
-    background: var(--card);
+    background: transparent;
     color: var(--muted);
     border: 0;
     border-radius: var(--radius-full);
@@ -94,7 +129,6 @@ const filters = [
     color: var(--ink);
   }
   button[aria-pressed='true'] {
-    background: var(--ink);
     color: var(--bg);
   }
 </style>

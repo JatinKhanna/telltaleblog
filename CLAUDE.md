@@ -34,6 +34,8 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
 - Every page must work at 360px wide with no horizontal scroll.
 - Accessibility: real `<a>`, `<button>`, `<label>`; visible focus styles; text contrast at least
   4.5:1 in both themes; respect `prefers-reduced-motion`; icon-only buttons get `aria-label`.
+- Motion lives in `src/styles/motion.css` (CSS only, no library), on the portfolio's easing curve. Use
+  `data-enter` for the opening and `data-reveal` for scrolling.
 - Never invent content. Sample posts use bracketed placeholders like `[Opening paragraph]`.
 - No emoji, gradients or drop shadows. Corners are rounded with the `--radius-*` tokens.
 - Keep components small and in `src/components/`. One layout: `src/layouts/Base.astro`.
