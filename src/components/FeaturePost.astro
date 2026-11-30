@@ -1,19 +1,22 @@
 ---
-// The latest post. With an image: an outlined card, image on the left, title first and the date line
-// underneath; on phones the image goes on top. Without one: a panel in the opposite colour of the page.
+// The latest post. With an image: image on the left, title first and the date line underneath, all
+// plain until hover, when a panel tinted with the image's own colour appears behind it (--hue and
+// --strength come from lib/tint). On phones the image goes on top. Without one: a panel in the opposite colour of the page.
 import { Image } from 'astro:assets';
 import type { PostSummary } from '../lib/posts';
+import { imageTint } from '../lib/tint';
 
 interface Props {
   post: PostSummary;
 }
 
 const { post } = Astro.props;
+const tint = await imageTint(post.image);
 const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <section aria-label="Latest post" data-enter style="--i: 2">
-  <a class:list={['feature', post.image ? 'with-image' : 'text-only']} href={post.href}>
+  <a class:list={['feature', post.image ? 'with-image' : 'text-only']} href={post.href} style={tint && `--hue: ${tint.hue}; --strength: ${tint.strength}`}>
     {
       post.image && (
         <span class="frame">
@@ -30,11 +33,11 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
       )
     }
     <span class="text">
-      <h2><span class="grow">{post.title}</span></h2>
+      <h2>{post.title}</h2>
       {post.dek && <span class="dek">{post.dek}</span>}
-      <span class="meta label">
-        <span>Latest</span>
-        <span class={post.kind === 'Note' ? 'kind-note' : 'kind-essay'}>{post.kind}</span>
+      <span class="meta meta-line label">
+        <span class="latest">Latest</span>
+        <span>{post.kind}</span>
         <time datetime={post.date.toISOString()}>{date}</time>
         <span>{post.minutes} min</span>
       </span>
@@ -45,12 +48,12 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
 
 <style>
   .feature {
+    position: relative;
     display: grid;
-    margin-bottom: 40px;
-    border-radius: var(--radius-lg);
-    overflow: clip;
+    margin-bottom: 56px;
   }
   .text-only {
+    border-radius: var(--radius-lg);
     background: var(--panel);
     --ink: var(--panel-ink);
     --body: var(--panel-body);
@@ -63,20 +66,67 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
   }
   .with-image {
     grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
-    border: 1px solid color-mix(in srgb, var(--line) 60%, var(--bg));
+    --hue: 230; /* the palette's own cool grey, when the image has no hue */
+    --strength: 0;
+    --tint-bg: oklch(0.95 calc(0.016 + 0.034 * var(--strength)) var(--hue));
+    --tint-ink: oklch(0.28 calc(0.045 + 0.05 * var(--strength)) var(--hue));
+    --tint-soft: oklch(0.44 calc(0.05 + 0.06 * var(--strength)) var(--hue));
   }
   :global([data-theme='dark']) .with-image {
-    border-color: var(--track);
+    --tint-bg: oklch(0.3 calc(0.022 + 0.04 * var(--strength)) var(--hue));
+    --tint-ink: oklch(0.95 calc(0.008 + 0.03 * var(--strength)) var(--hue));
+    --tint-soft: oklch(0.82 calc(0.03 + 0.05 * var(--strength)) var(--hue));
+  }
+  /* The panel sits outside the box, so the image stays aligned with the page at rest. */
+  .with-image::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -14px;
+    border-radius: calc(var(--radius-md) + 14px);
+    background: var(--tint-bg);
+    opacity: 0;
+    scale: 0.985;
+    transition:
+      opacity 0.25s var(--ease),
+      scale 0.35s var(--ease);
+  }
+  .with-image {
+    isolation: isolate;
+  }
+  .with-image :is(h2, .dek, .meta, .latest, .meta-line > *) {
+    transition: color 0.25s var(--ease);
+  }
+  .with-image:focus-visible::before {
+    opacity: 1;
+    scale: 1;
+  }
+  .with-image:focus-visible {
+    outline-offset: 16px;
+    border-radius: var(--radius-md);
+  }
+  @media (hover: hover) {
+    .with-image:hover::before {
+      opacity: 1;
+      scale: 1;
+    }
+    .with-image:hover h2 {
+      color: var(--tint-ink);
+    }
+    .with-image:hover :is(.dek, .meta, .latest) {
+      color: var(--tint-soft);
+    }
   }
   .with-image .text {
-    min-height: 264px;
+    min-height: 256px;
   }
   .with-image h2 {
-    font-size: 34px;
+    font-size: 32px;
   }
   .frame {
     position: relative;
     display: block;
+    border-radius: var(--radius-md);
     overflow: clip; /* not hidden: that would become the scroller the drift follows */
   }
   .image {
@@ -119,7 +169,6 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 12px;
     font-size: 13px;
     color: var(--muted);
   }
@@ -134,6 +183,9 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
     font-size: var(--dek-size);
     line-height: 1.55;
     color: var(--body);
+  }
+  .latest {
+    color: var(--link);
   }
   .read {
     font-size: 13px;
@@ -152,9 +204,12 @@ const date = post.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'sho
     .text {
       padding: 22px 24px;
     }
+    .with-image .text {
+      padding: 18px 0 4px;
+    }
     h2,
     .with-image h2 {
-      font-size: 28px;
+      font-size: 26px;
     }
   }
 </style>

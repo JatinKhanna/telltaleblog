@@ -67,12 +67,12 @@ grey ramp #EDEFF0 → #191B1C. (Revised 28 Nov 2026; replaces the original blue 
 |---|---|---|
 | --bg | #FFFFFF | #191B1C |
 | --ink | #191B1C | #EDEFF0 |
-| --body (secondary text) | #383B3D | #C2C9CC |
+| --body (secondary text) | #4A4F52 | #B4BBBF |
 | --prose (reading text) | #191B1C | #C2C9CC |
-| --muted | #595F61 | #9BA3A8 |
-| --line | #C2C9CC | #383B3D |
-| --track (progress bar empty) | #C2C9CC | #595F61 |
-| --card (tiles, placeholders) | #EDEFF0 | #232628 |
+| --muted | #6B7275 | #858D91 |
+| --line | #DFE3E5 | #303335 |
+| --track (progress bar empty) | #DFE3E5 | #3C4042 |
+| --card (tiles, placeholders) | #F6F7F8 | #202324 |
 | --panel (latest post; opposite of the page) | #191B1C | #EDEFF0 |
 | --link (link text, "Essay" label) | #C53C02 | #FF9A7B |
 | --accent (shapes only: logo arc, progress fill, quote rule, focus) | #FB4F03 | #FB4F03 |
@@ -93,7 +93,10 @@ can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
   small buttons; fully round filter buttons, theme toggle and About photo. Borders 1px var(--line).
 
 - Home page: the heading (display) font is only for the hero headline, the featured title and the site
-  name. Other home headings use the reading font at weight 600. Posts without an image show no tile.
+  name. Other home headings use the reading font at weight 500. Posts without an image show the logo mark on a tile.
+
+- Home page levels (30 Nov 2026): 1 headline, 2 latest post, 3 post titles, 4 everything else in muted
+  text. Orange appears once at rest, on "Latest". Meta lines use `.meta-line` for the dot separators.
 
 ## 5. Components
 
@@ -101,12 +104,13 @@ can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
   sun/moon icon). No navigation links and no divider lines anywhere (revised 30 Nov 2026).
 - `Footer` — "© {year} Glance Time · Jatin Khanna", RSS.
 - Links under the hero intro (Email, LinkedIn): `links` in `home.json`, edited in Pages CMS.
-- `FeaturePost` — the latest post, large, above the list. With an image: an outlined card, image on the
-  left (36%, on top on phones), then title, summary and date line. Without: a contrast panel.
+- `FeaturePost` — the latest post, large, above the list. With an image: image on the left (36%, on top on
+  phones), then title, summary and date line; on hover a panel in the image's own hue appears behind it
+  (`src/lib/tint.ts` reads the hue at build time). Without: a contrast panel.
   The list holds the rest; the filter shows only when the rest mixes essays
   and notes. Buttons have no borders (30 Nov 2026).
-- `PostRow` — home list row: date | 3:2 thumbnail (160px) | title + dek | type + read time.
-  Under 760px: thumbnail 96px left, date hidden, meta under the title.
+- `PostRow` — home list row: 3:2 thumbnail (160px) | title + dek | type · date · read time, on the right.
+  Under 760px: thumbnail 96px left, the meta line under the title.
 - `SignupCard` — tinted card, heading "Found something useful so far?", one line, email input +
   Subscribe button. The form posts to `site.config.ts → newsletter.action` (Substack or Buttondown
   URL, set later). On the home page it appears AFTER the 3rd post, never at the top. On essays it

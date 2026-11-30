@@ -87,6 +87,13 @@ input {
   padding: 0 var(--gutter);
 }
 
+/* A dot between items on a meta line, such as Essay · 24 Nov · 1 min. */
+.meta-line > * + *::before {
+  content: '·' / '';
+  margin: 0 0.5em;
+  color: var(--muted);
+}
+
 /* Small labels: dates, nav, read times. Archivo, narrowed. */
 .label {
   font-family: var(--font-label);

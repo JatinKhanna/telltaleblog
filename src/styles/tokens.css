@@ -5,17 +5,18 @@
    grey ramp #EDEFF0 → #191B1C. Text colours use the steps that pass 4.5:1:
    - --link is the darker orange in light (#C53C02, 5.2:1) because #FB4F03 is only 3.4:1 on white.
    - --accent (#FB4F03) is for shapes only: logo arc, progress fill, quote rule, focus ring (≥3:1).
+   - --muted is as light as it can be and still pass 4.5:1 on both the page and cards, in both themes.
    - --note is red, used for the "Note" label. Yellow is the text-selection highlight. */
 
 :root {
   --bg: #ffffff;
   --ink: #191b1c;
-  --body: #383b3d;
+  --body: #4a4f52;
   --prose: #191b1c;
-  --muted: #595f61;
-  --line: #c2c9cc;
-  --track: #c2c9cc;
-  --card: #edeff0;
+  --muted: #6b7275;
+  --line: #dfe3e5;
+  --track: #dfe3e5;
+  --card: #f6f7f8;
   /* Latest post. Always the opposite of the page, so it stands out in both themes. */
   --panel: #191b1c;
   --panel-ink: #edeff0;
@@ -39,7 +40,7 @@
   --heading-stretch: 120%;
   /* Smaller titles on the home page: the reading font, so the display font stays special. */
   --font-title: var(--font-serif);
-  --title-weight: 600;
+  --title-weight: 500;
   --title-tracking: -0.01em;
 
   --heading-weight: 500;
@@ -64,12 +65,12 @@
 :root[data-theme='dark'] {
   --bg: #191b1c;
   --ink: #edeff0;
-  --body: #c2c9cc;
+  --body: #b4bbbf;
   --prose: #c2c9cc;
-  --muted: #9ba3a8;
-  --line: #383b3d;
-  --track: #595f61;
-  --card: #232628; /* one step between #191B1C and #383B3D, so muted text still passes on cards */
+  --muted: #858d91;
+  --line: #303335;
+  --track: #3c4042;
+  --card: #202324;
   --panel: #edeff0;
   --panel-ink: #191b1c;
   --panel-body: #383b3d;
@@ -88,12 +89,12 @@
   :root:not([data-theme='light']) {
     --bg: #191b1c;
     --ink: #edeff0;
-    --body: #c2c9cc;
+    --body: #b4bbbf;
     --prose: #c2c9cc;
-    --muted: #9ba3a8;
-    --line: #383b3d;
-    --track: #595f61;
-    --card: #232628;
+    --muted: #858d91;
+    --line: #303335;
+    --track: #3c4042;
+    --card: #202324;
     --panel: #edeff0;
     --panel-ink: #191b1c;
     --panel-body: #383b3d;

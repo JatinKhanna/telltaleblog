@@ -44,11 +44,14 @@ rest.forEach((p, index) => {
     <section class="hero">
       <h1 data-enter>{home.headline}</h1>
       <p class="lede" data-enter style="--i: 1">
-        {home.intro} By <a href="#about">{site.author}</a>{home.byline && `, ${home.byline.trim()}`}.
+        {home.intro}
+      </p>
+      <p class="byline" data-enter style="--i: 1">
+        By <a href="#about">{site.author}</a>{home.byline && `, ${home.byline.trim()}`}.
       </p>
       {
         home.links.length > 0 && (
-          <nav class="links" aria-label="Contact" data-enter style="--i: 1">
+          <nav class="links meta-line" aria-label="Contact" data-enter style="--i: 1">
             {home.links.map((link) => (
               <a href={link.url}>{link.label}</a>
             ))}
@@ -117,7 +120,7 @@ rest.forEach((p, index) => {
 
 <style>
   .hero {
-    padding: 20px 0 40px;
+    padding: 20px 0 48px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -134,16 +137,29 @@ rest.forEach((p, index) => {
     line-height: 1.55;
     color: var(--body);
   }
-  .lede a {
-    color: var(--link);
+  .byline {
+    margin: -6px 0 0;
+    max-width: 620px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .byline a {
+    color: var(--ink);
     text-decoration: underline;
+    text-decoration-color: var(--line);
     text-underline-offset: 3px;
+  }
+  .byline a:hover {
+    color: var(--link);
+    text-decoration-color: currentColor;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 20px;
-    font-size: 15px;
+    margin-top: -8px;
+    font-size: 14px;
   }
   .links a {
     padding: 6px 0; /* a comfortable tap height */
@@ -209,7 +225,8 @@ rest.forEach((p, index) => {
     font-weight: var(--title-weight);
     font-stretch: 100%;
     letter-spacing: var(--title-tracking);
-    font-size: 18px;
+    font-size: 15px;
+    color: var(--muted);
   }
   .about p {
     margin: 0;
@@ -222,8 +239,8 @@ rest.forEach((p, index) => {
     gap: 10px;
   }
   .elsewhere a {
-    font-size: 16px;
-    color: var(--link);
+    font-size: 15px;
+    color: var(--body);
   }
   .about a:hover {
     text-decoration: underline;
