@@ -159,7 +159,7 @@ content:
         label: '"New here? Start with" post'
         description: The post's address, such as /essays/the-two-second-glance/. Leave empty to hide the line.
         pattern:
-          regex: '^/(essays|notes)/[^/\s]+/$'
+          regex: '^(/(essays|notes)/[^/\s]+/)?$'
           message: Use the form /essays/post-name/
       - name: photo
         type: image
@@ -215,7 +215,7 @@ content:
         label: Newsletter form address
         description: From Substack or Buttondown. Subscribe won't work until this is filled in.
         pattern:
-          regex: '^https://\S+$'
+          regex: '^(https://\S+)?$'
           message: Start with https://
       # Keep these choices in step with src/fonts.ts.
       - name: headingFont
@@ -230,7 +230,7 @@ content:
         label: Heading font – Google Font name
         description: Used only when the heading font is "Google Font". Spell it exactly as on fonts.google.com, such as Space Grotesk.
         pattern:
-          regex: '^[A-Za-z0-9 ]+$'
+          regex: '^[A-Za-z0-9 ]*$'
           message: Letters, numbers and spaces only
       - name: headingFontFile
         type: file
@@ -250,7 +250,7 @@ content:
         label: Reading font – Google Font name
         description: Used only when the reading font is "Google Font". Spell it exactly as on fonts.google.com, such as Merriweather.
         pattern:
-          regex: '^[A-Za-z0-9 ]+$'
+          regex: '^[A-Za-z0-9 ]*$'
           message: Letters, numbers and spaces only
       - name: readingFontFile
         type: file
