@@ -95,6 +95,7 @@ const { variant, target } = Astro.props;
 <style>
   .fill {
     background: var(--accent);
+    border-radius: var(--radius-full);
     transition: transform 0.12s linear;
   }
 
@@ -118,6 +119,7 @@ const { variant, target } = Astro.props;
     position: relative;
     width: 4px;
     height: 280px;
+    border-radius: var(--radius-full);
     background: var(--track);
   }
   .rail .fill {

@@ -86,6 +86,7 @@
 .prose img {
   width: 100%;
   height: auto;
+  border-radius: var(--radius-md);
 }
 
 .prose code {

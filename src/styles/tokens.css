@@ -16,6 +16,13 @@
   --line: #c2c9cc;
   --track: #c2c9cc;
   --card: #edeff0;
+  /* Latest post without an image. Always the opposite of the page, so it stands out in both themes. */
+  --panel: #191b1c;
+  --panel-ink: #edeff0;
+  --panel-body: #c2c9cc;
+  --panel-muted: #9ba3a8;
+  --panel-link: #ff9a7b;
+  --panel-note: #ff7a76;
   --link: #c53c02;
   --accent: #fb4f03;
   --note: #bd0224;
@@ -41,7 +48,10 @@
   --reading-width: 680px;
   --page-width: 1080px;
   --gutter: 32px;
-  --radius: 0;
+  --radius-lg: 24px; /* panels, cards, large images */
+  --radius-md: 14px; /* thumbnails */
+  --radius-sm: 10px; /* buttons, fields, small images */
+  --radius-full: 999px;
 
   color-scheme: light;
 }
@@ -55,6 +65,12 @@
   --line: #383b3d;
   --track: #595f61;
   --card: #232628; /* one step between #191B1C and #383B3D, so muted text still passes on cards */
+  --panel: #edeff0;
+  --panel-ink: #191b1c;
+  --panel-body: #383b3d;
+  --panel-muted: #595f61;
+  --panel-link: #c53c02;
+  --panel-note: #bd0224;
   --link: #ff9a7b;
   --accent: #fb4f03;
   --note: #ff7a76;
@@ -73,6 +89,12 @@
     --line: #383b3d;
     --track: #595f61;
     --card: #232628;
+    --panel: #edeff0;
+    --panel-ink: #191b1c;
+    --panel-body: #383b3d;
+    --panel-muted: #595f61;
+    --panel-link: #c53c02;
+    --panel-note: #bd0224;
     --link: #ff9a7b;
     --accent: #fb4f03;
     --note: #ff7a76;

@@ -15,6 +15,8 @@ export interface PostSummary {
   tags: string[];
   minutes: number;
   thumbnail?: ImageMetadata;
+  /** The large image, for the featured post. */
+  image?: ImageMetadata;
 }
 
 /** Counts words in Markdown/MDX source, ignoring code, tags, link targets and footnote markers. */
@@ -56,6 +58,7 @@ export async function getAllPosts(): Promise<PostSummary[]> {
       tags: e.data.tags,
       minutes: readingMinutes(e.body),
       thumbnail: e.data.thumbnail ?? e.data.cover,
+      image: e.data.cover ?? e.data.thumbnail,
     })),
     ...notes.map((n) => ({
       kind: 'Note' as const,
@@ -67,6 +70,7 @@ export async function getAllPosts(): Promise<PostSummary[]> {
       tags: n.data.tags,
       minutes: readingMinutes(n.body),
       thumbnail: n.data.thumbnail ?? n.data.image,
+      image: n.data.image ?? n.data.thumbnail,
     })),
   ];
   return all.sort((a, b) => +b.date - +a.date);

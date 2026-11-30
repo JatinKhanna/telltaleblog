@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import FeaturePost from '../components/FeaturePost.astro';
 import PostRow from '../components/PostRow.astro';
 import SignupCard from '../components/SignupCard.astro';
 import PostFilter from '../components/PostFilter.astro';
@@ -9,7 +10,9 @@ import { getAllPosts } from '../lib/posts';
 import { site } from '../site.config';
 
 const posts = await getAllPosts();
-const signupAfter = Math.min(3, posts.length); // after the 3rd post, or the last if fewer
+const [latest, ...rest] = posts;
+const signupAfter = Math.min(3, rest.length); // after the 3rd row, or the last if fewer
+const showFilter = new Set(rest.map((p) => p.kind)).size > 1; // nothing to filter with one kind
 
 const home = (await getEntry('pages', 'home'))!.data;
 // {name} stands for the site name, so the name still lives in one place.
@@ -18,14 +21,15 @@ const about = home.about
   .split(/\n\s*\n/)
   .filter((p) => p.trim());
 
-const startHere = posts.find((p) => p.href === home.startHere);
+// No need to point at the post that's already featured.
+const startHere = rest.find((p) => p.href === home.startHere);
 const startLabel = startHere?.title.split(':')[0];
 
 // Flat list of year headings and rows, so the filter can move the signup card between rows.
 type Item = { type: 'year'; year: number } | { type: 'post'; index: number };
 const items: Item[] = [];
 let lastYear: number | undefined;
-posts.forEach((p, index) => {
+rest.forEach((p, index) => {
   const year = p.date.getUTCFullYear();
   if (year !== lastYear) {
     items.push({ type: 'year', year });
@@ -51,9 +55,11 @@ posts.forEach((p, index) => {
       }
     </section>
 
-    <PostFilter />
+    {latest && <FeaturePost post={latest} />}
+    {showFilter && <PostFilter />}
 
-    <section class="list" aria-label="All writing" data-post-list>
+    <section class="list" aria-label="More writing" data-post-list>
+      {rest.length === 0 && <SignupCard variant="home" />}
       {
         items.map((item) =>
           item.type === 'year' ? (
@@ -62,7 +68,7 @@ posts.forEach((p, index) => {
             </h2>
           ) : (
             <>
-              <PostRow post={posts[item.index]!} />
+              <PostRow post={rest[item.index]!} />
               {item.index + 1 === signupAfter && <SignupCard variant="home" />}
             </>
           ),
@@ -162,6 +168,7 @@ posts.forEach((p, index) => {
     height: 64px;
     object-fit: cover;
     background: var(--card);
+    border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;

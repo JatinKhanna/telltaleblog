@@ -82,20 +82,19 @@ const filters = [
   }
   button {
     height: 40px;
-    padding: 0 14px;
-    background: transparent;
+    padding: 0 18px;
+    background: var(--card);
     color: var(--muted);
-    border: 1px solid var(--line);
+    border: 0;
+    border-radius: var(--radius-full);
     font-size: 13px;
     cursor: pointer;
   }
   button:hover {
     color: var(--ink);
-    border-color: var(--ink);
   }
   button[aria-pressed='true'] {
     background: var(--ink);
     color: var(--bg);
-    border-color: var(--ink);
   }
 </style>

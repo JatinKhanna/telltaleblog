@@ -35,7 +35,7 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
 - Accessibility: real `<a>`, `<button>`, `<label>`; visible focus styles; text contrast at least
   4.5:1 in both themes; respect `prefers-reduced-motion`; icon-only buttons get `aria-label`.
 - Never invent content. Sample posts use bracketed placeholders like `[Opening paragraph]`.
-- No emoji, gradients, drop shadows or rounded corners (radius is 0 everywhere).
+- No emoji, gradients or drop shadows. Corners are rounded with the `--radius-*` tokens.
 - Keep components small and in `src/components/`. One layout: `src/layouts/Base.astro`.
 - Run `npm run build` after every change and fix all errors and warnings before saying you're done.
 - Don't commit or push unless asked.

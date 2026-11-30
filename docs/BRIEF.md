@@ -73,6 +73,7 @@ grey ramp #EDEFF0 → #191B1C. (Revised 28 Nov 2026; replaces the original blue 
 | --line | #C2C9CC | #383B3D |
 | --track (progress bar empty) | #C2C9CC | #595F61 |
 | --card (tiles, placeholders) | #EDEFF0 | #232628 |
+| --panel (latest post without an image; opposite of the page) | #191B1C | #EDEFF0 |
 | --link (link text, "Essay" label) | #C53C02 | #FF9A7B |
 | --accent (shapes only: logo arc, progress fill, quote rule, focus) | #FB4F03 | #FB4F03 |
 | --note ("Note" label) | #BD0224 | #FF7A76 |
@@ -88,13 +89,17 @@ can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
 - Reading text: Lora, 16px, line-height 1.6, weight 400. Dek 18px.
 - Small labels: Archivo at width 87%, letter-spacing 0.01em, 12–13px (header nav, footer, dates in lists).
 - Reading column: max-width 680px, centred. Page chrome: max-width 1080px.
-- Radius 0. Borders 1px var(--line).
+- Corners (revised 30 Nov 2026): 24px panels, cards and large images; 14px thumbnails; 10px fields and
+  small buttons; fully round filter buttons, theme toggle and About photo. Borders 1px var(--line).
 
 ## 5. Components
 
 - `Header` — logo mark (gauge SVG from the reference) + "Glance Time", theme toggle (44×44 button, no border,
   sun/moon icon). No navigation links and no divider lines anywhere (revised 30 Nov 2026).
 - `Footer` — "© {year} Glance Time · Jatin Khanna", RSS.
+- `FeaturePost` — the latest post, large, above the list: image beside the text, or a contrast panel
+  when there is no image. The list holds the rest; the filter shows only when the rest mixes essays
+  and notes. Buttons have no borders (30 Nov 2026).
 - `PostRow` — home list row: date | 3:2 thumbnail (160px) | title + dek | type + read time.
   Under 760px: thumbnail 96px left, date hidden, meta under the title.
 - `SignupCard` — tinted card, heading "Found something useful so far?", one line, email input +
