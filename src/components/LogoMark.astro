@@ -1,11 +1,18 @@
 ---
+// Fuel tell-tale. Drawn in currentColor; the header turns it amber on hover.
 interface Props {
   size?: number;
 }
 const { size = 24 } = Astro.props;
 ---
 
-<svg class="logo-mark" width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
-  <path d="M3 15a8 8 0 0 1 16 0" stroke="var(--accent)" stroke-width="2.2"></path>
-  <path class="needle" d="M11 15l4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path>
+<svg class="logo-mark" width={size} height={size} viewBox="0 0 112 112" aria-hidden="true">
+  <g fill="currentColor">
+    <path fill-rule="evenodd" d="M15 8h48a3 3 0 0 1 3 3v89H12V11a3 3 0 0 1 3-3Zm3 5v31h43V13Z"></path>
+    <rect x="7" y="100" width="64" height="5"></rect>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+    <path d="M66 47h5a4 4 0 0 1 4 4v32a8 8 0 0 0 16 0V40"></path>
+    <path d="M74 12l23 24v6" stroke-width="9" stroke-linecap="round"></path>
+  </g>
 </svg>

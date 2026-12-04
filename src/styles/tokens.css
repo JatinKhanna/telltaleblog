@@ -4,7 +4,7 @@
    Palette: orange #FB4F03, yellow #FBCB03, red #FB0333, with their tints/shades, and the
    grey ramp #EDEFF0 → #191B1C. Text colours use the steps that pass 4.5:1:
    - --link is the darker orange in light (#C53C02, 5.2:1) because #FB4F03 is only 3.4:1 on white.
-   - --accent (#FB4F03) is for shapes only: logo arc, progress fill, quote rule, focus ring (≥3:1).
+   - --accent (#FB4F03) is for shapes only: progress fill, quote rule, focus ring (≥3:1).
    - --muted is as light as it can be and still pass 4.5:1 on both the page and cards, in both themes.
    - --note is red, used for the "Note" label. Yellow is the text-selection highlight. */
 
@@ -28,6 +28,7 @@
   --accent: #fb4f03;
   --note: #bd0224;
   --highlight: #fbcb03;
+  --telltale: #ffa629; /* amber, logo on hover */
   --on-highlight: #191b1c;
 
   /* Type. Archivo for UI and labels. Heading font, reading font and text size are chosen in
@@ -81,6 +82,7 @@
   --accent: #fb4f03;
   --note: #ff7a76;
   --highlight: #fbcb03;
+  --telltale: #ffa629; /* amber, logo on hover */
   --on-highlight: #191b1c;
   color-scheme: dark;
 }
@@ -105,6 +107,7 @@
     --accent: #fb4f03;
     --note: #ff7a76;
     --highlight: #fbcb03;
+    --telltale: #ffa629; /* amber, logo on hover */
     --on-highlight: #191b1c;
     color-scheme: dark;
   }

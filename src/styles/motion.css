@@ -78,43 +78,25 @@ button:active {
   scale: 0.96;
 }
 
-/* Logo: the needle sweeps the dial and settles, like a cluster at ignition. */
-@keyframes sweep {
-  0% {
-    transform: rotate(-114deg);
-  }
-  50% {
-    transform: rotate(36deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
+/* Logo: the fuel tell-tale lights amber on hover, flickering on like a lamp in the cluster. */
+.brand .logo-mark {
+  color: var(--ink);
 }
 
-.needle {
-  transform-origin: 11px 15px;
+.brand:hover .logo-mark,
+.brand:focus-visible .logo-mark {
+  color: var(--telltale);
+  animation: telltale 0.2s steps(1, end);
 }
 
-.home .needle {
-  animation: sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
-}
-
-@media (hover: hover) {
-  .brand:hover .needle {
-    animation: sweep-again 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-}
-
-@keyframes sweep-again {
+@keyframes telltale {
   0%,
-  100% {
-    transform: rotate(0deg);
+  50% {
+    color: var(--telltale);
   }
-  35% {
-    transform: rotate(-114deg);
-  }
-  70% {
-    transform: rotate(36deg);
+  25%,
+  75% {
+    color: var(--ink);
   }
 }
 
