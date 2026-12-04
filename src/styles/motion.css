@@ -86,7 +86,7 @@ button:active {
 .brand:hover .logo-mark,
 .brand:focus-visible .logo-mark {
   color: var(--telltale);
-  animation: telltale 0.2s steps(1, end);
+  animation: telltale 0.6s steps(1, end);
 }
 
 @keyframes telltale {
