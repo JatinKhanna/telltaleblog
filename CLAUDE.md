@@ -19,9 +19,9 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
   `src/data/site.json`, change `.pages.yml` too. Home page text is in `src/content/pages/home.json`;
   uploaded images go in `src/media/` and are written as `../../media/…`.
 - Plain CSS with custom properties in `src/styles/tokens.css`. No Tailwind, no UI library.
-- Fonts self-hosted with @fontsource-variable, Latin subset only. Archivo for UI text and small
-  labels (87% width). Heading font, reading font and text size are chosen in Pages CMS from the list in
-  `src/fonts.ts`; keep that list in step with `.pages.yml`. Defaults: Archivo at 120% width, Lora, 16px.
+- Fonts self-hosted with @fontsource-variable, Latin subset only. Hanken Grotesk for UI text and small
+  labels (9 Dec 2026; was Archivo). Heading font, reading font and text size are chosen in Pages CMS from the list in
+  `src/fonts.ts`; keep that list in step with `.pages.yml`. Defaults: Archivo at 120% width, Lora, 16px; site.json currently picks Hanken Grotesk, Newsreader, 18px.
   "Google Font" and "Uploaded font" (`src/custom-fonts.ts`, files in `src/font-files/`) use Astro's fonts.
   No monospace font.
 - Integrations: @astrojs/mdx, @astrojs/rss, @astrojs/sitemap. Add nothing else without asking.
@@ -29,8 +29,9 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
 
 ## Rules
 
-- Ship zero JavaScript by default. Only three things may run client-side, each a small inline
-  script or island: the theme toggle, the essay reading-progress bar, and the Essays/Notes filter.
+- Ship zero JavaScript by default. Only four things may run client-side, each a small inline
+  script or island: the theme toggle, the essay reading-progress bar, the Essays/Notes filter, and
+  the favicon tell-tale (blinks amber after 5 minutes in a background tab; added 4 Dec 2026).
 - Every page must work at 360px wide with no horizontal scroll.
 - Accessibility: real `<a>`, `<button>`, `<label>`; visible focus styles; text contrast at least
   4.5:1 in both themes; respect `prefers-reduced-motion`; icon-only buttons get `aria-label`.

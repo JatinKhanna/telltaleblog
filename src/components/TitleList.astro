@@ -1,0 +1,201 @@
+---
+// The home contents, after Asterisk's: one column of titles, each set in one of four type styles,
+// with the summary under it. A post keeps its style (picked from its address), so adding a post
+// doesn't reshuffle the others. The newest is marked "New".
+// Hover (or keyboard focus), after Asterisk's: the entry turns orange, the fuel tell-tale lights up
+// beside it with the logo's flicker, and the summary fades in on the right (at rest it is hidden
+// there). Wide screens with a mouse only; elsewhere the summary stays under the title.
+import LogoMark from './LogoMark.astro';
+import type { PostSummary } from '../lib/posts';
+
+interface Props {
+  posts: PostSummary[];
+}
+
+const { posts } = Astro.props;
+const STYLES = 4;
+const styleOf = (id: string) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % STYLES;
+---
+
+<ol class="titles" aria-label="Writing">
+  {
+    posts.map((post, i) => (
+      <li data-reveal>
+        <a class={`entry s${styleOf(post.id)}`} href={post.href}>
+          <span class="mark" aria-hidden="true">
+            <LogoMark size={34} />
+          </span>
+          <span class="tag">
+            {i === 0 ? <span class="new">New</span> : null}
+            <span class="kind">{post.kind}</span>
+          </span>
+          <span class="title">{post.title}</span>
+          {post.dek && <span class="dek">{post.dek}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .titles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tag {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+  .kind {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .new {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--link);
+  }
+  .title {
+    font-size: 23px;
+    line-height: 1.18;
+    text-wrap: pretty;
+  }
+  .dek {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .mark {
+    display: none;
+  }
+  .entry:hover .title {
+    color: var(--link);
+  }
+
+  @media (hover: hover) and (min-width: 1100px) {
+    .entry {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 28rem) minmax(0, 26rem);
+      grid-template-areas:
+        'mark tag dek'
+        'mark title dek';
+      column-gap: 36px;
+      row-gap: 3px;
+      margin-left: -70px; /* the tell-tale sits in the margin, so titles line up with the page */
+      transition: color 0.2s var(--ease);
+    }
+    .mark {
+      grid-area: mark;
+      align-self: center;
+      display: block;
+      color: var(--telltale);
+      opacity: 0;
+      transition: opacity 0.2s var(--ease);
+    }
+    .tag {
+      grid-area: tag;
+    }
+    .title {
+      grid-area: title;
+    }
+    /* Every summary takes the same style here, like Asterisk's, whatever the title's style. */
+    .titles .entry .dek {
+      grid-area: dek;
+      align-self: center;
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      letter-spacing: 0;
+      line-height: 1.3;
+      opacity: 0;
+      translate: -6px 0;
+      transition:
+        opacity 0.2s var(--ease),
+        translate 0.3s var(--ease);
+    }
+    .entry:is(:hover, :focus-visible) {
+      color: var(--link);
+    }
+    .entry:is(:hover, :focus-visible) :is(.kind, .title, .dek) {
+      color: var(--link);
+    }
+    .entry:is(:hover, :focus-visible) .mark {
+      opacity: 1;
+      animation: telltale 0.6s steps(1, end); /* the logo's flicker, from motion.css */
+    }
+    .titles .entry:is(:hover, :focus-visible) .dek {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  /* Bold sans title, italic serif summary. */
+  .s0 .title {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .s0 .dek {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+  }
+  /* Bold italic serif title, plain serif summary. */
+  .s1 .title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 700;
+  }
+  .s1 .dek {
+    font-family: var(--font-serif);
+  }
+  /* Plain serif title, bold sans summary. */
+  .s2 .title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+  .s2 .dek {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  /* Bold italic sans title, light sans summary. */
+  .s3 .title {
+    font-family: var(--font-ui);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .s3 .dek {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    font-size: 18px;
+  }
+  @media (max-width: 760px) {
+    .titles {
+      gap: 28px;
+    }
+    .title {
+      font-size: 21px;
+    }
+    .dek,
+    .s2 .dek,
+    .s3 .dek {
+      font-size: 17px;
+    }
+  }
+</style>

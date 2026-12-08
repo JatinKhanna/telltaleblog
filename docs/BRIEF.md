@@ -17,7 +17,8 @@ The site does not link to the author's portfolio (revised 30 Nov 2026).
 
 | Route | Source | Design reference |
 |---|---|---|
-| `/` | Home: intro + list of all posts + mid-list signup + About + Elsewhere | `docs/design/home.dc.html` |
+| `/` | Home (9 Dec 2026, after Asterisk's home): cover (latest image + panel tinted from it with intro and signup), contents in mixed type styles, Coming soon (draft titles), About + Elsewhere | `docs/design/home.dc.html` (layout superseded) |
+| `/writing/` | Every post as a table (Type, Title, Tags, Date) with the Essays/Notes filter | — |
 | `/essays/[slug]/` | Essay page | `docs/design/essay.dc.html` |
 | `/notes/[slug]/` | Note page | `docs/design/note.dc.html` |
 | `/rss.xml` | RSS feed of both types | — |
@@ -65,21 +66,28 @@ grey ramp #EDEFF0 → #191B1C. (Revised 28 Nov 2026; replaces the original blue 
 
 | Token | Light | Dark |
 |---|---|---|
-| --bg | #FFFFFF | #191B1C |
-| --ink | #191B1C | #EDEFF0 |
-| --body (secondary text) | #4A4F52 | #B4BBBF |
-| --prose (reading text) | #191B1C | #C2C9CC |
-| --muted | #6B7275 | #858D91 |
-| --line | #DFE3E5 | #303335 |
-| --track (progress bar empty) | #DFE3E5 | #3C4042 |
-| --card (tiles, placeholders) | #F6F7F8 | #202324 |
-| --panel (latest post; opposite of the page) | #191B1C | #EDEFF0 |
+| --bg | #FAF8F0 | #181713 |
+| --ink | #000000 | #FAF8F0 |
+| --body (secondary text) | #404040 | #C9C5B9 |
+| --prose (reading text) | #000000 | #E8E5DA |
+| --muted | #6B6962 | #9A968B |
+| --line | #D7D6CD | #34322B |
+| --track (progress bar empty) | #D7D6CD | #3A382F |
+| --card (tiles, placeholders) | #F2EFE4 | #211F1A |
+| --panel (latest post; opposite of the page) | #000000 | #FAF8F0 |
 | --link (link text, "Essay" label) | #C53C02 | #FF9A7B |
 | --accent (shapes only: logo arc, progress fill, quote rule, focus) | #FB4F03 | #FB4F03 |
 | --note ("Note" label) | #BD0224 | #FF7A76 |
 | --highlight (text selection, with #191B1C text) | #FBCB03 | #FBCB03 |
+| --headline (essay title, author, dek; large text only) | #E04400 | #FF7A45 |
 
 #FB4F03 is only 3.4:1 on white, so it is never used for text in light mode.
+
+Look (revised 9 Dec 2026, after asteriskmag.com): cream page, black text, orange as the one colour;
+Hanken Grotesk for headings and UI, Newsreader for reading at 18px (free stand-ins for Atlas Grotesk
+and Noe Text). Essay page: big bold title, author in large italic and dek, all in --headline. Home list
+is a table (Type | Title | Tags | Date, MM/YYYY) ruled in black, no thumbnails; stacked under 760px.
+Progress: a solid bar down the left edge of the screen (32/24/10px) with ticks at each section.
 
 Type (revised 28 Nov 2026). These are the defaults: heading font, reading font and reading size
 can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
@@ -100,7 +108,7 @@ can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
 
 ## 5. Components
 
-- `Header` — logo mark (gauge SVG from the reference) + "Glance Time", theme toggle (44×44 button, no border,
+- `Header` — logo mark (fuel-pump tell-tale) + "Glance Time", theme toggle (44×44 button, no border,
   sun/moon icon). No navigation links and no divider lines anywhere (revised 30 Nov 2026).
 - `Footer` — "© {year} Glance Time · Jatin Khanna", RSS.
 - Links under the hero intro (Email, LinkedIn): `links` in `home.json`, edited in Pages CMS.
@@ -141,9 +149,14 @@ Home filter
   stays after the 3rd visible row (or after the last if fewer).
 - Without JavaScript, all posts show and the buttons are hidden.
 
+Logo and favicon (4 Dec 2026)
+- The logo is a fuel-pump tell-tale (`LogoMark`). On hover over the site name it flickers and lights
+  amber (`--telltale`, #FFA629). The favicon is the same pump; after 5 minutes in a background tab it
+  blinks amber until the reader returns (`FaviconTelltale`), steady amber under reduced motion.
+
 Motion (30 Nov 2026)
 - Taken from the portfolio, in CSS instead of GSAP (`src/styles/motion.css`): opening stagger, blocks
-  settling on scroll, growing title rules, arrow nudge, image drift, logo needle sweep, theme curtain,
+  settling on scroll, growing title rules, arrow nudge, image drift, logo tell-tale flicker, theme curtain,
   sliding filter marker. All of it is off under `prefers-reduced-motion`.
 
 ## 7. SEO and sharing

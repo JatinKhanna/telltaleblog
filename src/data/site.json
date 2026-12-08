@@ -4,9 +4,9 @@
   "description": "Essays and short notes from a petrolhead on design, culture, products and much more. ",
   "newsletterName": "Slow News",
   "newsletterAction": "https://substack.com/@jatinkhanna1",
-  "headingFont": "Google Font",
-  "readingFont": "Google Font",
-  "textSize": "16",
+  "headingFont": "Hanken Grotesk",
+  "readingFont": "Newsreader",
+  "textSize": "18",
   "headingGoogleFont": "Oswald",
   "readingGoogleFont": "Google Sans"
 }

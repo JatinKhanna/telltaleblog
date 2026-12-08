@@ -1,0 +1,273 @@
+---
+// Home cover, after Asterisk's: the latest post's image across most of the width, and beside it a
+// solid panel in a colour taken from that image (lib/tint) with the site's intro and the newsletter.
+// Without an image the panel takes the whole width, in orange. On phones the image goes on top.
+import { Image } from 'astro:assets';
+import type { PostSummary } from '../lib/posts';
+import { imageTint } from '../lib/tint';
+import { site } from '../site.config';
+
+interface Props {
+  latest?: PostSummary;
+  headline: string;
+  intro: string;
+  byline?: string;
+  links: { label: string; url: string }[];
+  startHere?: { href: string; label: string };
+}
+
+const { latest, headline, intro, byline, links, startHere } = Astro.props;
+const image = latest?.image;
+const tint = await imageTint(image);
+const action = site.newsletter.action || undefined;
+---
+
+<section class:list={['cover', { 'no-image': !image }]} style={tint && `--hue: ${tint.hue}; --strength: ${tint.strength}`}>
+  {
+    image && latest && (
+      <a class="art" href={latest.href}>
+        <Image
+          class="image"
+          src={image}
+          alt=""
+          widths={[640, 960, 1280, 1600, 2000]}
+          sizes="(max-width: 760px) 100vw, 66vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="caption label">
+          New {latest.kind.toLowerCase()}: <span class="caption-title">{latest.title}</span> <span class="arrow">→</span>
+        </span>
+      </a>
+    )
+  }
+
+  <div class="panel">
+    <div class="intro">
+      <h1 data-enter>{headline}</h1>
+      <p class="lede" data-enter style="--i: 1">{intro}</p>
+      <p class="byline" data-enter style="--i: 1">
+        By <a href="#about">{site.author}</a>{byline && `, ${byline.trim()}`}.
+      </p>
+      {
+        links.length > 0 && (
+          <nav class="links meta-line" aria-label="Contact" data-enter style="--i: 1">
+            {links.map((link) => (
+              <a href={link.url}>{link.label}</a>
+            ))}
+          </nav>
+        )
+      }
+      {
+        startHere && (
+          <p class="start" data-enter style="--i: 1">
+            New here? Start with <a href={startHere.href}>{startHere.label}&nbsp;→</a>
+          </p>
+        )
+      }
+    </div>
+
+    <form id="subscribe" class="signup" action={action} method="post" data-enter style="--i: 2">
+      <h2>Get it by email</h2>
+      <p>{site.newsletter.name}: new essays and notes, once a month.</p>
+      <label for="cover-email" class="visually-hidden">Email address</label>
+      <div class="row">
+        <input id="cover-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <button type="submit">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .cover {
+    /* The panel colour: the image's hue, light enough for black text (dark in dark mode).
+       Without a usable hue it falls back to the site's orange. */
+    --hue: 40;
+    --strength: 1;
+    --cover-bg: oklch(0.8 calc(0.03 + 0.1 * var(--strength)) var(--hue));
+    --cover-ink: #000000;
+    --cover-soft: oklch(0.26 0.02 var(--hue));
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(320px, 1fr);
+    margin-bottom: 64px;
+  }
+  :global([data-theme='dark']) .cover {
+    --cover-bg: oklch(0.33 calc(0.03 + 0.07 * var(--strength)) var(--hue));
+    --cover-ink: #faf8f0;
+    --cover-soft: oklch(0.88 0.02 var(--hue));
+  }
+  .no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .art {
+    position: relative;
+    display: block;
+    min-height: min(72vh, 680px);
+    background: var(--card);
+    overflow: clip;
+  }
+  .image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.7s var(--ease);
+  }
+  .art:hover .image {
+    scale: 1.015;
+  }
+  /* The caption sits on a strip of the page colour, like a credit line under a print. */
+  .caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: calc(100% - 24px);
+    padding: 10px var(--gutter) 10px var(--gutter);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    border-top-right-radius: var(--radius-sm);
+  }
+  .caption-title {
+    font-weight: 600;
+  }
+  .art:hover .caption-title {
+    color: var(--link);
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px 36px 32px;
+    background: var(--cover-bg);
+    color: var(--cover-ink);
+    --ink: var(--cover-ink);
+    --muted: var(--cover-soft);
+    --link: var(--cover-ink);
+  }
+  .no-image .panel {
+    border-radius: 0;
+    padding: 56px max(var(--gutter), calc((100vw - var(--page-width)) / 2));
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 640px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    font-size: 30px;
+    line-height: 1.12;
+  }
+  .lede {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .byline {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--cover-soft);
+  }
+  .start {
+    margin: 0;
+    font-size: 14px;
+  }
+  .byline a,
+  .start a,
+  .links a {
+    color: var(--cover-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .links a {
+    padding: 4px 0;
+  }
+  .signup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 480px;
+  }
+  .signup h2 {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    font-size: 17px;
+  }
+  .signup p {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--cover-soft);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  input {
+    flex: 1 1 160px;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    background: transparent;
+    color: var(--cover-ink);
+    border: 1px solid var(--cover-ink);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+  }
+  input::placeholder {
+    color: var(--cover-soft);
+  }
+  button {
+    height: 42px;
+    padding: 0 16px;
+    background: var(--cover-ink);
+    color: var(--cover-bg);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover {
+    opacity: 0.85;
+  }
+  .panel :focus-visible {
+    outline-color: var(--cover-ink);
+  }
+  @media (max-width: 900px) {
+    .cover {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .art {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .panel,
+    .no-image .panel {
+      padding: 32px var(--gutter) 28px;
+    }
+    h1 {
+      font-size: 27px;
+    }
+  }
+</style>

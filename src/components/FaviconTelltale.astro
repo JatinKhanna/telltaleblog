@@ -1,0 +1,43 @@
+---
+// When the tab has been in the background for 5 minutes, the fuel-pump favicon blinks amber
+// like a tell-tale lamp, until the reader comes back. With reduced motion it just stays amber.
+// Ticks come from a tiny worker: browsers slow main-page timers to once a minute in tabs
+// hidden this long, which would stop the blink.
+import favicon from '../../public/favicon.svg?raw';
+
+const amber = 'data:image/svg+xml,' + encodeURIComponent(favicon.replace(/#191B1C|#EDEFF0/gi, '#FFA629'));
+---
+
+<script is:inline define:vars={{ amber }}>
+  (function () {
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link || !window.Worker || !window.Blob) return;
+    var normal = link.href;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var src = 'setTimeout(function(){postMessage(0);setInterval(function(){postMessage(0)},500)},300000)';
+    var worker = null;
+    var lit = false;
+
+    function show(on) {
+      lit = on;
+      link.href = on ? amber : normal;
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        try {
+          var url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+          worker = new Worker(url);
+          URL.revokeObjectURL(url);
+          worker.onmessage = function () {
+            show(still ? true : !lit);
+          };
+        } catch (e) {}
+      } else {
+        if (worker) worker.terminate();
+        worker = null;
+        show(false);
+      }
+    });
+  })();
+</script>

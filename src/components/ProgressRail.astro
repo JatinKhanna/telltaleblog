@@ -1,159 +1,179 @@
 ---
-// Essay reading progress. Desktop: vertical rail beside the column. Under 900px: a bar at the top.
-// The mobile bar goes in Base's "top" slot; the rail goes inside the reading column.
+// Essay reading progress, after Asterisk: a solid bar down the left edge of the screen that grows
+// as you read (32px wide, 24px under 1024px, 10px under 760px). Each section (H2) gets a short
+// tick at the point where the bar reaches it; hovering a tick shows the section name, and clicking
+// jumps there. The bar fades in once the essay starts. Goes in Base's "top" slot.
 interface Props {
-  variant: 'rail' | 'bar';
   target: string; // id of the article element to measure
 }
 
-const { variant, target } = Astro.props;
+const { target } = Astro.props;
 ---
 
-{
-  variant === 'bar' ? (
-    <div
-      class="progress-bar"
-      role="progressbar"
-      aria-label="Reading progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="0"
-      data-progress
-    >
-      <div class="fill" data-progress-fill />
-    </div>
-  ) : (
-    <div class="rail">
-      <div
-        class="rail-inner"
-        role="progressbar"
-        aria-label="Reading progress"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="0"
-        data-progress
-      >
-        <div class="track">
-          <div class="fill" data-progress-fill />
-        </div>
-        <span class="pct label" data-progress-label>
-          0%
-        </span>
-      </div>
-      <script is:inline define:vars={{ target }}>
-        // The rail sits before the article in the page, so wait for the article to exist.
-        function initProgress() {
-          var article = document.getElementById(target);
-          if (!article) return;
-          var bars = document.querySelectorAll('[data-progress]');
-          var ticking = false;
-          var last = -1;
+<div class="progress" data-progress-root>
+  <div
+    class="bar"
+    role="progressbar"
+    aria-label="Reading progress"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    data-progress
+  >
+  </div>
+  <nav class="marks" aria-label="Sections" data-marks></nav>
+</div>
 
-          function measure() {
-            ticking = false;
-            var r = article.getBoundingClientRect();
-            var vh = window.innerHeight || document.documentElement.clientHeight;
-            // 0 until the article's top reaches the top of the screen,
-            // 1 once its end has scrolled up to 85% of the screen height.
-            var total = r.height - vh * 0.85;
-            var read = -r.top;
-            var pct = total > 0 ? read / total : r.bottom <= vh ? 1 : 0;
-            pct = Math.min(1, Math.max(0, pct));
-            var whole = Math.round(pct * 100);
-            if (whole === last) return;
-            last = whole;
-            bars.forEach(function (bar) {
-              bar.setAttribute('aria-valuenow', String(whole));
-              var fill = bar.querySelector('[data-progress-fill]');
-              if (fill) fill.style.setProperty('--p', pct.toFixed(3));
-              var label = bar.querySelector('[data-progress-label]');
-              if (label) label.textContent = whole + '%';
-            });
-          }
+<script is:inline define:vars={{ target }}>
+  // The bar sits before the article in the page, so wait for the article to exist.
+  function initProgress() {
+    var article = document.getElementById(target);
+    var root = document.querySelector('[data-progress-root]');
+    if (!article || !root) return;
+    var bar = root.querySelector('[data-progress]');
+    var marksBox = root.querySelector('[data-marks]');
+    var heads = Array.prototype.slice.call(article.querySelectorAll('.prose h2[id]')).filter(function (h) {
+      return !h.closest('.footnotes'); // the hidden "Footnotes" heading isn't a section
+    });
+    var marks = heads.map(function (h) {
+      var a = document.createElement('a');
+      a.className = 'mark';
+      a.href = '#' + h.id;
+      var line = document.createElement('span');
+      line.className = 'line';
+      var text = document.createElement('span');
+      text.className = 'text';
+      text.textContent = h.textContent;
+      a.append(line, text);
+      marksBox.append(a);
+      return a;
+    });
+    var ticking = false;
+    var last = -1;
 
-          function onScroll() {
-            if (!ticking) {
-              ticking = true;
-              requestAnimationFrame(measure);
-            }
-          }
+    function total(vh) {
+      // 0 when the article's top reaches the top of the screen,
+      // 1 once its end has scrolled up to 85% of the screen height.
+      return article.offsetHeight - vh * 0.85;
+    }
 
-          window.addEventListener('scroll', onScroll, { passive: true });
-          window.addEventListener('resize', onScroll, { passive: true });
-          measure();
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initProgress);
-        } else {
-          initProgress();
-        }
-      </script>
-    </div>
-  )
-}
+    function place() {
+      var vh = window.innerHeight;
+      var t = total(vh);
+      marks.forEach(function (m, i) {
+        var y = heads[i].getBoundingClientRect().top - article.getBoundingClientRect().top;
+        var at = t > 0 ? Math.min(1, Math.max(0, y / t)) : 0;
+        m.style.top = (at * 100).toFixed(2) + 'vh';
+      });
+    }
+
+    function measure() {
+      ticking = false;
+      var vh = window.innerHeight;
+      var r = article.getBoundingClientRect();
+      var t = total(vh);
+      var pct = t > 0 ? -r.top / t : r.bottom <= vh ? 1 : 0;
+      pct = Math.min(1, Math.max(0, pct));
+      root.classList.toggle('show', r.top < 0);
+      bar.style.height = (pct * 100).toFixed(2) + 'vh';
+      var whole = Math.round(pct * 100);
+      if (whole !== last) {
+        last = whole;
+        bar.setAttribute('aria-valuenow', String(whole));
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(measure);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      place();
+      onScroll();
+    }, { passive: true });
+    // Images and web fonts change where the sections fall.
+    window.addEventListener('load', place);
+    if (document.fonts) document.fonts.ready.then(place);
+    place();
+    measure();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgress);
+  } else {
+    initProgress();
+  }
+</script>
 
 <style>
-  .fill {
-    background: var(--accent);
-    border-radius: var(--radius-full);
-    transition: transform 0.12s linear;
-  }
-
-  /* Desktop rail */
-  .rail {
-    position: absolute;
-    top: 56px;
-    bottom: 0;
-    left: -56px;
-    width: 40px;
-  }
-  .rail-inner {
-    position: sticky;
-    top: 96px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .track {
-    position: relative;
-    width: 4px;
-    height: 280px;
-    border-radius: var(--radius-full);
-    background: var(--track);
-  }
-  .rail .fill {
-    position: absolute;
-    inset: 0;
-    transform-origin: top;
-    transform: scaleY(var(--p, 0));
-  }
-  .pct {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  /* Mobile bar */
-  .progress-bar {
-    display: none;
-    position: sticky;
+  .bar {
+    position: fixed;
     top: 0;
+    left: 0;
     z-index: 10;
-    height: 4px;
-    background: var(--track);
+    width: 32px;
+    height: 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.1s linear;
   }
-  .progress-bar .fill {
-    height: 4px;
-    transform-origin: left;
-    transform: scaleX(var(--p, 0));
+  .marks :global(.mark) {
+    position: fixed;
+    left: 0;
+    z-index: 11;
+    display: flex;
+    align-items: flex-end;
+    margin-top: -12px;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.2;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.25s var(--ease),
+      visibility 0.25s;
   }
-
-  @media (max-width: 900px) {
-    .rail {
-      display: none;
+  .marks :global(.line) {
+    flex: none;
+    width: 46px;
+    height: 12px;
+    border-bottom: 1px solid;
+  }
+  .marks :global(.text) {
+    margin-left: 6px;
+    width: max-content;
+    max-width: max(120px, calc((100vw - var(--reading-width)) / 2 - 80px));
+    opacity: 0;
+    transition: opacity 0.2s ease-in;
+  }
+  .marks :global(.mark:hover .text),
+  .marks :global(.mark:focus-visible .text) {
+    opacity: 1;
+  }
+  .show .bar {
+    opacity: 1;
+  }
+  .show :global(.mark) {
+    transform: none;
+    visibility: visible;
+  }
+  @media (max-width: 1024px) {
+    .bar {
+      width: 24px;
     }
-    .progress-bar {
-      display: block;
+    .marks :global(.line) {
+      width: 32px;
+    }
+  }
+  @media (max-width: 760px) {
+    .bar {
+      width: 10px;
+    }
+    .marks {
+      display: none;
     }
   }
 </style>

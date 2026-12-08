@@ -79,3 +79,10 @@ export async function getAllPosts(): Promise<PostSummary[]> {
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
+
+/** Titles of posts still marked as drafts, newest first, for "Coming soon" on the home page. */
+export async function getDraftTitles(): Promise<string[]> {
+  const isDraft = ({ data }: { data: { draft: boolean } }) => data.draft;
+  const [essays, notes] = await Promise.all([getCollection('essays', isDraft), getCollection('notes', isDraft)]);
+  return [...essays, ...notes].sort((a, b) => +b.data.date - +a.data.date).map((p) => p.data.title);
+}

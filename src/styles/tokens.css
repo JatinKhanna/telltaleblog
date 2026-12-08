@@ -1,25 +1,26 @@
 /* Design tokens. Light is the default; dark applies with [data-theme="dark"] on <html>.
    Without a saved choice (or without JavaScript), dark follows prefers-color-scheme.
 
-   Palette: orange #FB4F03, yellow #FBCB03, red #FB0333, with their tints/shades, and the
-   grey ramp #EDEFF0 → #191B1C. Text colours use the steps that pass 4.5:1:
+   Palette (9 Dec 2026, after Asterisk magazine): cream page #FAF8F0 with black text, warm greys,
+   and orange as the one colour (Asterisk uses blue). Dark is the same warm palette reversed.
+   Text colours use the steps that pass 4.5:1:
    - --link is the darker orange in light (#C53C02, 5.2:1) because #FB4F03 is only 3.4:1 on white.
    - --accent (#FB4F03) is for shapes only: progress fill, quote rule, focus ring (≥3:1).
    - --muted is as light as it can be and still pass 4.5:1 on both the page and cards, in both themes.
    - --note is red, used for the "Note" label. Yellow is the text-selection highlight. */
 
 :root {
-  --bg: #ffffff;
-  --ink: #191b1c;
-  --body: #4a4f52;
-  --prose: #191b1c;
-  --muted: #6b7275;
-  --line: #dfe3e5;
-  --track: #dfe3e5;
-  --card: #f6f7f8;
+  --bg: #faf8f0;
+  --ink: #000000;
+  --body: #404040;
+  --prose: #000000;
+  --muted: #6b6962;
+  --line: #d7d6cd;
+  --track: #d7d6cd;
+  --card: #f2efe4;
   /* Latest post. Always the opposite of the page, so it stands out in both themes. */
-  --panel: #191b1c;
-  --panel-ink: #edeff0;
+  --panel: #000000;
+  --panel-ink: #faf8f0;
   --panel-body: #c2c9cc;
   --panel-muted: #9ba3a8;
   --panel-link: #ff9a7b;
@@ -29,11 +30,12 @@
   --note: #bd0224;
   --highlight: #fbcb03;
   --telltale: #ffa629; /* amber, logo on hover */
+  --headline: #e04400; /* essay title and dek, large text only (3:1+) */
   --on-highlight: #191b1c;
 
-  /* Type. Archivo for UI and labels. Heading font, reading font and text size are chosen in
+  /* Type. Hanken Grotesk for UI and labels (a free stand-in for Asterisk's Atlas Grotesk). Heading font, reading font and text size are chosen in
      Pages CMS; src/fonts.ts overrides the defaults below. */
-  --font-ui: 'Archivo Variable', 'Archivo', -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: 'Hanken Grotesk Variable', 'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Lora Variable', 'Lora', Georgia, serif;
   --font-heading: var(--font-ui);
   --font-label: var(--font-ui);
@@ -49,7 +51,7 @@
   --label-stretch: 87%;
   --label-tracking: 0.01em;
   --prose-size: 16px;
-  --prose-leading: 1.6;
+  --prose-leading: 1.45;
   --dek-size: 18px;
 
   --reading-width: 680px;
@@ -64,16 +66,16 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #191b1c;
-  --ink: #edeff0;
-  --body: #b4bbbf;
-  --prose: #c2c9cc;
-  --muted: #858d91;
-  --line: #303335;
-  --track: #3c4042;
-  --card: #202324;
-  --panel: #edeff0;
-  --panel-ink: #191b1c;
+  --bg: #181713;
+  --ink: #faf8f0;
+  --body: #c9c5b9;
+  --prose: #e8e5da;
+  --muted: #9a968b;
+  --line: #34322b;
+  --track: #3a382f;
+  --card: #211f1a;
+  --panel: #faf8f0;
+  --panel-ink: #000000;
   --panel-body: #383b3d;
   --panel-muted: #595f61;
   --panel-link: #c53c02;
@@ -83,22 +85,23 @@
   --note: #ff7a76;
   --highlight: #fbcb03;
   --telltale: #ffa629; /* amber, logo on hover */
+  --headline: #ff7a45; /* essay title and dek, large text only (3:1+) */
   --on-highlight: #191b1c;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #191b1c;
-    --ink: #edeff0;
-    --body: #b4bbbf;
-    --prose: #c2c9cc;
-    --muted: #858d91;
-    --line: #303335;
-    --track: #3c4042;
-    --card: #202324;
-    --panel: #edeff0;
-    --panel-ink: #191b1c;
+    --bg: #181713;
+    --ink: #faf8f0;
+    --body: #c9c5b9;
+    --prose: #e8e5da;
+    --muted: #9a968b;
+    --line: #34322b;
+    --track: #3a382f;
+    --card: #211f1a;
+    --panel: #faf8f0;
+    --panel-ink: #000000;
     --panel-body: #383b3d;
     --panel-muted: #595f61;
     --panel-link: #c53c02;
@@ -108,6 +111,7 @@
     --note: #ff7a76;
     --highlight: #fbcb03;
     --telltale: #ffa629; /* amber, logo on hover */
+    --headline: #ff7a45; /* essay title and dek, large text only (3:1+) */
     --on-highlight: #191b1c;
     color-scheme: dark;
   }

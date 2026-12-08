@@ -2,17 +2,13 @@
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import FeaturePost from '../components/FeaturePost.astro';
-import PostRow from '../components/PostRow.astro';
-import SignupCard from '../components/SignupCard.astro';
-import PostFilter from '../components/PostFilter.astro';
-import { getAllPosts } from '../lib/posts';
+import Cover from '../components/Cover.astro';
+import TitleList from '../components/TitleList.astro';
+import { getAllPosts, getDraftTitles } from '../lib/posts';
 import { site } from '../site.config';
 
 const posts = await getAllPosts();
-const [latest, ...rest] = posts;
-const signupAfter = Math.min(3, rest.length); // after the 3rd row, or the last if fewer
-const showFilter = new Set(rest.map((p) => p.kind)).size > 1; // nothing to filter with one kind
+const drafts = await getDraftTitles();
 
 const home = (await getEntry('pages', 'home'))!.data;
 // {name} stands for the site name, so the name still lives in one place.
@@ -21,72 +17,42 @@ const about = home.about
   .split(/\n\s*\n/)
   .filter((p) => p.trim());
 
-// No need to point at the post that's already featured.
-const startHere = rest.find((p) => p.href === home.startHere);
-const startLabel = startHere?.title.split(':')[0];
-
-// Flat list of year headings and rows, so the filter can move the signup card between rows.
-type Item = { type: 'year'; year: number } | { type: 'post'; index: number };
-const items: Item[] = [];
-let lastYear: number | undefined;
-rest.forEach((p, index) => {
-  const year = p.date.getUTCFullYear();
-  if (year !== lastYear) {
-    items.push({ type: 'year', year });
-    lastYear = year;
-  }
-  items.push({ type: 'post', index });
-});
+// Point new readers at an older post, never the one on the cover.
+const start = posts.slice(1).find((p) => p.href === home.startHere);
+const startHere = start && { href: start.href, label: start.title.split(':')[0]! };
 ---
 
 <Base>
+  <Cover
+    latest={posts[0]}
+    headline={home.headline}
+    intro={home.intro}
+    byline={home.byline}
+    links={home.links}
+    startHere={startHere}
+  />
+
   <div class="wrap">
-    <section class="hero">
-      <h1 data-enter>{home.headline}</h1>
-      <p class="lede" data-enter style="--i: 1">
-        {home.intro}
-      </p>
-      <p class="byline" data-enter style="--i: 1">
-        By <a href="#about">{site.author}</a>{home.byline && `, ${home.byline.trim()}`}.
-      </p>
-      {
-        home.links.length > 0 && (
-          <nav class="links meta-line" aria-label="Contact" data-enter style="--i: 1">
-            {home.links.map((link) => (
-              <a href={link.url}>{link.label}</a>
-            ))}
-          </nav>
-        )
-      }
-      {
-        startHere && (
-          <p class="start label" data-enter style="--i: 1">
-            New here? Start with <a href={startHere.href}>{startLabel}&nbsp;→</a>
-          </p>
-        )
-      }
-    </section>
+    <div class="contents">
+      <section aria-labelledby="writing-heading">
+        <h2 id="writing-heading" class="visually-hidden">Writing</h2>
+        <TitleList posts={posts} />
+        {posts.length > 0 && <a class="all" href="/writing/">All writing, as a table <span class="arrow">→</span></a>}
+      </section>
 
-    {latest && <FeaturePost post={latest} />}
-    {showFilter && <PostFilter />}
-
-    <section class="list" aria-label="More writing" data-post-list>
-      {rest.length === 0 && <SignupCard variant="home" />}
       {
-        items.map((item) =>
-          item.type === 'year' ? (
-            <h2 class="year label" data-year>
-              {item.year}
-            </h2>
-          ) : (
-            <>
-              <PostRow post={rest[item.index]!} />
-              {item.index + 1 === signupAfter && <SignupCard variant="home" />}
-            </>
-          ),
+        drafts.length > 0 && (
+          <aside class="soon" aria-labelledby="soon-heading" data-reveal>
+            <h2 id="soon-heading">Coming soon</h2>
+            <ul>
+              {drafts.map((title) => (
+                <li>{title}</li>
+              ))}
+            </ul>
+          </aside>
         )
       }
-    </section>
+    </div>
 
     <section id="about" class="about" data-reveal>
       <div class="bio">
@@ -119,76 +85,45 @@ rest.forEach((p, index) => {
 </Base>
 
 <style>
-  .hero {
-    padding: 20px 0 48px;
+  /* Contents on the left, like Asterisk's. On hover each entry's summary appears on the right,
+     so "Coming soon" goes under the list. */
+  .contents {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    max-width: 760px;
+    gap: 64px;
+    max-width: 960px;
+    padding: 8px 0 72px;
   }
-  h1 {
-    font-size: 46px;
-    line-height: 1.04;
-  }
-  .lede {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: var(--dek-size);
-    line-height: 1.55;
-    color: var(--body);
-  }
-  .byline {
-    margin: -6px 0 0;
-    max-width: 620px;
-    font-family: var(--font-serif);
+  .all {
+    display: inline-block;
+    margin-top: 44px;
     font-size: 15px;
-    line-height: 1.55;
-    color: var(--muted);
+    font-weight: 600;
   }
-  .byline a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 3px;
+  .soon {
+    max-width: 440px;
   }
-  .byline a:hover {
+  .soon h2 {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    font-size: 15px;
     color: var(--link);
-    text-decoration-color: currentColor;
   }
-  .links {
+  .soon ul {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    margin-top: -8px;
-    font-size: 14px;
+    flex-direction: column;
+    gap: 12px;
   }
-  .links a {
-    padding: 6px 0; /* a comfortable tap height */
-    color: var(--muted);
-  }
-  .links a:hover {
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .start {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .start a {
-    color: var(--link);
-  }
-  .list {
-    padding-bottom: 64px;
-  }
-  .year {
-    padding: 12px 0;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .year[hidden] {
-    display: none;
+  .soon li {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--body);
   }
   .about {
     padding: 48px 0;
@@ -247,11 +182,8 @@ rest.forEach((p, index) => {
     text-underline-offset: 3px;
   }
   @media (max-width: 760px) {
-    .hero {
-      padding-top: 12px;
-    }
-    h1 {
-      font-size: 34px;
+    .contents {
+      gap: 56px;
     }
   }
 </style>
