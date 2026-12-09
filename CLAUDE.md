@@ -38,7 +38,7 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
 - Motion lives in `src/styles/motion.css` (CSS only, no library), on the portfolio's easing curve. Use
   `data-enter` for the opening and `data-reveal` for scrolling.
 - Never invent content. Sample posts use bracketed placeholders like `[Opening paragraph]`.
-- No emoji, gradients or drop shadows. Corners are rounded with the `--radius-*` tokens.
+- No emoji, gradients or drop shadows. Corners are square: the `--radius-*` tokens are all 0 (9 Dec 2026). Only the day/night button is round.
 - Keep components small and in `src/components/`. One layout: `src/layouts/Base.astro`.
 - Run `npm run build` after every change and fix all errors and warnings before saying you're done.
 - Don't commit or push unless asked.

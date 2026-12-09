@@ -36,4 +36,44 @@ import { site } from '../site.config';
     letter-spacing: var(--heading-tracking);
     font-size: 20px;
   }
+
+  /* Home on wide screens, after Asterisk: the header is fixed over the cover and the panel. The site name sits large in
+     the top of the coloured panel (always black, like the panel's text); the theme toggle sits over the
+     image on a disc of the page colour so it stays visible on any picture. */
+  @media (min-width: 901px) {
+    .home {
+      position: fixed; /* stays with the panel, which stays beside the page */
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+    }
+    .home .bar > :global(*) {
+      pointer-events: auto;
+    }
+    .home .bar {
+      max-width: none;
+      padding: 28px 40px 0 28px;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+    }
+    .home .brand {
+      --ink: #000000;
+      gap: 12px;
+      color: #000000;
+    }
+    .home .brand b {
+      font-size: 38px;
+      letter-spacing: -0.04em;
+    }
+    .home .brand :global(.logo-mark) {
+      width: 40px;
+      height: 40px;
+    }
+    .home :global(.theme-toggle) {
+      margin: 0;
+      background: var(--bg);
+    }
+  }
 </style>

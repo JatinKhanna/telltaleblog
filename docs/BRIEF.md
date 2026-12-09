@@ -17,7 +17,7 @@ The site does not link to the author's portfolio (revised 30 Nov 2026).
 
 | Route | Source | Design reference |
 |---|---|---|
-| `/` | Home (9 Dec 2026, after Asterisk's home): cover (latest image + panel tinted from it with intro and signup), contents in mixed type styles, Coming soon (draft titles), About + Elsewhere | `docs/design/home.dc.html` (layout superseded) |
+| `/` | Home (9 Dec 2026, after Asterisk's home): cover (latest image from the top of the screen, credit-style link under it, vivid panel in the image's hue with the site name, a glimpse of the newest post (summary, or its opening lines) and signup, fixed to the right edge for the whole page on wide screens; header fixed over it), contents in mixed type styles, Coming soon (draft titles), About this blog (headline, intro, byline, links) + About me + Elsewhere | `docs/design/home.dc.html` (layout superseded) |
 | `/writing/` | Every post as a table (Type, Title, Tags, Date) with the Essays/Notes filter | — |
 | `/essays/[slug]/` | Essay page | `docs/design/essay.dc.html` |
 | `/notes/[slug]/` | Note page | `docs/design/note.dc.html` |
@@ -97,8 +97,7 @@ can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
 - Reading text: Lora, 16px, line-height 1.6, weight 400. Dek 18px.
 - Small labels: Archivo at width 87%, letter-spacing 0.01em, 12–13px (header nav, footer, dates in lists).
 - Reading column: max-width 680px, centred. Page chrome: max-width 1080px.
-- Corners (revised 30 Nov 2026): 24px panels, cards and large images; 14px thumbnails; 10px fields and
-  small buttons; fully round filter buttons, theme toggle and About photo. Borders 1px var(--line).
+- Corners (revised 9 Dec 2026): square everywhere, after Asterisk, except the round day/night button; the `--radius-*` tokens are 0. Borders 1px var(--line).
 
 - Home page: the heading (display) font is only for the hero headline, the featured title and the site
   name. Other home headings use the reading font at weight 500. Posts without an image show the logo mark on a tile.

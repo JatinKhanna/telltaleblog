@@ -14,6 +14,8 @@ export interface PostSummary {
   date: Date;
   tags: string[];
   minutes: number;
+  /** The opening of the post, for when there is no summary (dek). */
+  excerpt: string;
   thumbnail?: ImageMetadata;
   /** The large image, for the featured post. */
   image?: ImageMetadata;
@@ -28,6 +30,23 @@ export function countWords(body = ''): number {
     .replace(/\[\^[^\]]+\]:?/g, ' ')
     .replace(/[#>*_`~|-]/g, ' ');
   return text.split(/\s+/).filter(Boolean).length;
+}
+
+/** The first plain paragraph of a post, as text, cut to about `words` words. */
+export function excerpt(body = '', words = 40): string {
+  const paragraph =
+    body
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .find((p) => p && !/^(import |export |#|>|<|!\[|[-*+] |\d+\. |```|\|)/.test(p)) ?? '';
+  const text = paragraph
+    .replace(/\[\^[^\]]+\]/g, '') // footnote markers
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // links and images: keep the text
+    .replace(/[*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const all = text.split(' ');
+  return all.length > words ? `${all.slice(0, words).join(' ')}…` : text;
 }
 
 export function readingMinutes(body = ''): number {
@@ -57,6 +76,7 @@ export async function getAllPosts(): Promise<PostSummary[]> {
       date: e.data.date,
       tags: e.data.tags,
       minutes: readingMinutes(e.body),
+      excerpt: excerpt(e.body),
       thumbnail: e.data.thumbnail ?? e.data.cover,
       image: e.data.cover ?? e.data.thumbnail,
     })),
@@ -69,6 +89,7 @@ export async function getAllPosts(): Promise<PostSummary[]> {
       date: n.data.date,
       tags: n.data.tags,
       minutes: readingMinutes(n.body),
+      excerpt: excerpt(n.body),
       thumbnail: n.data.thumbnail ?? n.data.image,
       image: n.data.image ?? n.data.thumbnail,
     })),

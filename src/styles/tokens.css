@@ -57,10 +57,11 @@
   --reading-width: 680px;
   --page-width: 1080px;
   --gutter: 32px;
-  --radius-lg: 24px; /* panels, cards, large images */
-  --radius-md: 14px; /* thumbnails */
-  --radius-sm: 10px; /* buttons, fields, small images */
-  --radius-full: 999px;
+  /* Square corners everywhere (9 Dec 2026, after Asterisk). The tokens stay so it is one place to change. */
+  --radius-lg: 0;
+  --radius-md: 0;
+  --radius-sm: 0;
+  --radius-full: 0;
 
   color-scheme: light;
 }
