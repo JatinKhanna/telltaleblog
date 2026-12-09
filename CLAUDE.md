@@ -29,9 +29,10 @@ changed: `docs/BRIEF.md` §4 and `src/styles/tokens.css` are the source of truth
 
 ## Rules
 
-- Ship zero JavaScript by default. Only four things may run client-side, each a small inline
+- Ship zero JavaScript by default. Only five things may run client-side, each a small inline
   script or island: the theme toggle, the essay reading-progress bar, the Essays/Notes filter, and
-  the favicon tell-tale (blinks amber after 5 minutes in a background tab; added 4 Dec 2026).
+  the favicon tell-tale (blinks amber after 5 minutes in a background tab; added 4 Dec 2026), and closing
+  the menu after a link is chosen (the menu itself is a native popover; added 9 Dec 2026).
 - Every page must work at 360px wide with no horizontal scroll.
 - Accessibility: real `<a>`, `<button>`, `<label>`; visible focus styles; text contrast at least
   4.5:1 in both themes; respect `prefers-reduced-motion`; icon-only buttons get `aria-label`.

@@ -2,13 +2,12 @@
 // Home cover, after Asterisk's: the latest post's image runs from the top of the screen across most of
 // the width, with a credit-style link under it; beside it a full-height panel in a vivid colour taken
 // from the image (lib/tint) holds the site name (the header sits over the cover), a glimpse of that
-// newest post (its summary, or its opening lines when it has none) and the newsletter. On wide screens the panel is a column that stays beside the whole page as it scrolls:
+// newest post (its summary, or its opening lines when it has none). The email signup is in the menu. On wide screens the panel is a column that stays beside the whole page as it scrolls:
 // the rest of the home page comes in through the slot, under the image. Without an image the panel
 // is orange. On phones: image, link, panel, then the rest.
 import { Image } from 'astro:assets';
 import { formatDate, type PostSummary } from '../lib/posts';
 import { imageTint } from '../lib/tint';
-import { site } from '../site.config';
 
 interface Props {
   latest?: PostSummary;
@@ -19,7 +18,6 @@ const kind = latest?.kind.toLowerCase();
 const glimpse = latest && (latest.dek || latest.excerpt);
 const image = latest?.image;
 const tint = await imageTint(image);
-const action = site.newsletter.action || undefined;
 ---
 
 <div class:list={['cover', { 'no-image': !image }]} style={tint && `--hue: ${tint.hue}; --strength: ${tint.strength}`}>
@@ -74,16 +72,6 @@ const action = site.newsletter.action || undefined;
         </div>
       )
     }
-
-    <form id="subscribe" class="signup" action={action} method="post" data-enter style="--i: 2">
-      <h2>Get it by email</h2>
-      <p>{site.newsletter.name}: new essays and notes, once a month.</p>
-      <label for="cover-email" class="visually-hidden">Email address</label>
-      <div class="row">
-        <input id="cover-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-        <button type="submit">Subscribe</button>
-      </div>
-    </form>
   </aside>
 </div>
 
@@ -163,7 +151,7 @@ const action = site.newsletter.action || undefined;
     right: 0;
     width: var(--panel-w);
     height: 100svh;
-    overflow-y: auto; /* short windows: the panel scrolls rather than cutting off the signup */
+    overflow-y: auto; /* short windows: the panel scrolls rather than cutting off the text */
     padding: 140px 40px 40px; /* room at the top for the site name, which the header lays over it */
     background: var(--cover-bg);
     color: var(--cover-ink);
@@ -211,62 +199,6 @@ const action = site.newsletter.action || undefined;
   .read {
     font-size: 15px;
     font-weight: 700;
-  }
-  .signup {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 480px;
-  }
-  .signup h2 {
-    font-family: var(--font-ui);
-    font-weight: 700;
-    font-stretch: 100%;
-    letter-spacing: -0.01em;
-    font-size: 24px;
-  }
-  .signup p {
-    margin: 0 0 10px;
-    font-size: 16px;
-    line-height: 1.35;
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  input {
-    flex: 1 1 160px;
-    min-width: 0;
-    height: 44px;
-    padding: 0 12px;
-    background: transparent;
-    color: var(--cover-ink);
-    border: 1px solid var(--cover-ink);
-    border-radius: var(--radius-sm);
-    font-size: 15px;
-  }
-  input::placeholder {
-    color: var(--cover-soft);
-  }
-  /* An outlined button, like Asterisk's Subscribe. */
-  button {
-    height: 44px;
-    padding: 0 18px;
-    background: transparent;
-    color: var(--cover-ink);
-    border: 2px solid var(--cover-ink);
-    border-radius: var(--radius-sm);
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition:
-      background 0.2s var(--ease),
-      color 0.2s var(--ease);
-  }
-  button:hover {
-    background: var(--cover-ink);
-    color: var(--cover-bg);
   }
   .panel :focus-visible {
     outline-color: var(--cover-ink);

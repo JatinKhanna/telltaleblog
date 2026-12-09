@@ -1,20 +1,21 @@
 ---
 import LogoMark from './LogoMark.astro';
-import ThemeToggle from './ThemeToggle.astro';
+import Menu from './Menu.astro';
 import { site } from '../site.config';
 ---
 
 <header class:list={['site-header', { home: Astro.url.pathname === '/' }]}>
   <div class="wrap bar">
+    <Menu />
     <a class="brand" href="/">
       <LogoMark />
       <b>{site.name}</b>
     </a>
-    <ThemeToggle />
   </div>
 </header>
 
 <style>
+  /* After Asterisk: the menu on the left, the site name on the right. */
   .bar {
     padding-top: 20px;
     padding-bottom: 20px;
@@ -23,6 +24,9 @@ import { site } from '../site.config';
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+  }
+  .bar > :global(.menu-button) {
+    margin-left: -7px; /* lines the three lines up with the page edge; the button stays 44px */
   }
   .brand {
     display: flex;
@@ -38,8 +42,8 @@ import { site } from '../site.config';
   }
 
   /* Home on wide screens, after Asterisk: the header is fixed over the cover and the panel. The site name sits large in
-     the top of the coloured panel (always black, like the panel's text); the theme toggle sits over the
-     image on a disc of the page colour so it stays visible on any picture. */
+     the top of the coloured panel (always black, like the panel's text); the menu button sits over the
+     image with no backing. */
   @media (min-width: 901px) {
     .home {
       position: fixed; /* stays with the panel, which stays beside the page */
@@ -55,7 +59,6 @@ import { site } from '../site.config';
     .home .bar {
       max-width: none;
       padding: 28px 40px 0 28px;
-      flex-direction: row-reverse;
       align-items: flex-start;
     }
     .home .brand {
@@ -71,9 +74,8 @@ import { site } from '../site.config';
       width: 40px;
       height: 40px;
     }
-    .home :global(.theme-toggle) {
+    .home .bar > :global(.menu-button) {
       margin: 0;
-      background: var(--bg);
     }
   }
 </style>

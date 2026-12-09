@@ -17,7 +17,8 @@ The site does not link to the author's portfolio (revised 30 Nov 2026).
 
 | Route | Source | Design reference |
 |---|---|---|
-| `/` | Home (9 Dec 2026, after Asterisk's home): cover (latest image from the top of the screen, credit-style link under it, vivid panel in the image's hue with the site name, a glimpse of the newest post (summary, or its opening lines) and signup, fixed to the right edge for the whole page on wide screens; header fixed over it), contents in mixed type styles, Coming soon (draft titles), About this blog (headline, intro, byline, links) + About me + Elsewhere | `docs/design/home.dc.html` (layout superseded) |
+| `/` | Home (9 Dec 2026, after Asterisk's home): cover (latest image from the top of the screen, credit-style link under it, vivid panel in the image's hue with the site name, a glimpse of the newest post (summary, or its opening lines; the signup is in the menu), fixed to the right edge for the whole page on wide screens; header fixed over it), contents in mixed type styles, Coming soon (draft titles); the About text is on /about/ | `docs/design/home.dc.html` (layout superseded) |
+| `/about/` | What the blog is about, About me, Elsewhere (text from `home.json`) | — |
 | `/writing/` | Every post as a table (Type, Title, Tags, Date) with the Essays/Notes filter | — |
 | `/essays/[slug]/` | Essay page | `docs/design/essay.dc.html` |
 | `/notes/[slug]/` | Note page | `docs/design/note.dc.html` |
@@ -107,7 +108,8 @@ can be changed in Pages CMS (30 Nov 2026), from the list in `src/fonts.ts`.
 
 ## 5. Components
 
-- `Header` — logo mark (fuel-pump tell-tale) + "Glance Time", theme toggle (44×44 button, no border,
+- `Header` — menu button on the left (`Menu`: a native popover panel from the left with the round day/night button at the top,
+  About (/about/) and All writing, and the email signup at the bottom; 9 Dec 2026), logo mark (fuel-pump tell-tale) + site name on the right. Was: theme toggle (44×44 button, no border,
   sun/moon icon). No navigation links and no divider lines anywhere (revised 30 Nov 2026).
 - `Footer` — "© {year} Glance Time · Jatin Khanna", RSS.
 - Links under the hero intro (Email, LinkedIn): `links` in `home.json`, edited in Pages CMS.

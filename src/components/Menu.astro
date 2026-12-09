@@ -1,0 +1,251 @@
+---
+// Site menu, after Asterisk's: a three-line button on the left opens a panel from the left edge with
+// the round day/night button at the top, About and All writing in large serif, and the email signup
+// at the bottom.
+// It is a native popover, so it opens, closes on Esc or a click outside, and traps nothing, without
+// any script. The one small script closes it after a link is chosen (a link to the page you are
+// on would otherwise leave it covering the page).
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../site.config';
+
+const links = [
+  { label: 'About', href: '/about/' },
+  { label: 'All writing', href: '/writing/' },
+];
+const action = site.newsletter.action || undefined;
+---
+
+<button class="menu-button" type="button" popovertarget="site-menu" aria-label="Menu">
+  <span class="lines" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+<div id="site-menu" class="menu" popover aria-label="Menu">
+  <div class="top">
+    <button class="menu-button close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu">
+      <span class="cross" aria-hidden="true"></span>
+    </button>
+    <ThemeToggle />
+  </div>
+
+  <nav aria-label="Site">
+    <ul>
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <form class="signup" action={action} method="post">
+    <h2>Get it by email</h2>
+    <p>{site.newsletter.name}: new essays and notes, once a month.</p>
+    <label for="menu-email" class="visually-hidden">Email address</label>
+    <div class="row">
+      <input id="menu-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    var menu = document.getElementById('site-menu');
+    if (!menu || !menu.hidePopover) return;
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) menu.hidePopover();
+    });
+  })();
+</script>
+
+<style>
+  .menu-button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-button:hover {
+    color: var(--link);
+  }
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 30px;
+  }
+  .lines span {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    transition: translate 0.25s var(--ease);
+  }
+  .menu-button:hover .lines span:nth-child(2) {
+    translate: 4px 0;
+  }
+  .cross {
+    position: relative;
+    width: 30px;
+    height: 30px;
+  }
+  .cross::before,
+  .cross::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    rotate: 45deg;
+  }
+  .cross::after {
+    rotate: -45deg;
+  }
+
+  /* The panel: orange, from the left edge, full height, black text (6.4:1). */
+  .menu {
+    --ink: #000000;
+    --link: #000000;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(440px, 100vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 28px 40px 40px 28px;
+    border: 0;
+    background: var(--accent);
+    color: #000000;
+    flex-direction: column;
+    gap: 48px;
+    translate: -100% 0;
+    transition:
+      translate 0.35s var(--ease),
+      display 0.35s allow-discrete,
+      overlay 0.35s allow-discrete;
+  }
+  .menu:popover-open {
+    display: flex;
+    translate: 0 0;
+  }
+  @starting-style {
+    .menu:popover-open {
+      translate: -100% 0;
+    }
+  }
+  .menu::backdrop {
+    background: rgb(0 0 0 / 0.25);
+  }
+  .menu :focus-visible {
+    outline-color: #000000;
+  }
+  ul {
+    margin: 0;
+    padding: 0 0 0 16px;
+    margin-top: -16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  nav a {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top :global(.theme-toggle) {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  :global([data-theme='dark']) .top :global(.theme-toggle) {
+    color: #faf8f0;
+  }
+  /* The email signup, as in the home panel: outlined field and button, black on the menu colour. */
+  .signup {
+    margin-top: auto;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .signup h2 {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    font-size: 24px;
+  }
+  .signup p {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  input {
+    flex: 1 1 160px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    background: transparent;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+  }
+  input::placeholder {
+    color: rgb(0 0 0 / 0.7);
+  }
+  .signup button {
+    height: 44px;
+    padding: 0 18px;
+    background: transparent;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+  .signup button:hover {
+    background: #000000;
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .menu {
+      padding: 20px var(--gutter) 32px 8px;
+    }
+    nav a {
+      font-size: 34px;
+    }
+  }
+</style>

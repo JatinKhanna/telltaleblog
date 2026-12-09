@@ -1,0 +1,21 @@
+---
+// About: what the blog is about, then the author and links elsewhere. Text from
+// src/content/pages/home.json.
+import Base from '../layouts/Base.astro';
+import AboutSection from '../components/AboutSection.astro';
+---
+
+<Base title="About">
+  <div class="wrap about-page">
+    <AboutSection level="h1" />
+  </div>
+</Base>
+
+<style>
+  .about-page {
+    padding-top: 24px;
+  }
+  .about-page :global(.about) {
+    border-top: 0;
+  }
+</style>

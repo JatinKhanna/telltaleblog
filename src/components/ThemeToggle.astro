@@ -42,7 +42,7 @@
       switching = true;
       var curtain = document.createElement('div');
       curtain.className = 'curtain';
-      curtain.style.background = next === 'dark' ? '#191b1c' : '#ffffff';
+      curtain.style.background = next === 'dark' ? '#181713' : '#faf8f0';
       document.body.append(curtain);
       requestAnimationFrame(function () {
         curtain.classList.add('down'); // pull it over the page
@@ -68,8 +68,6 @@
     background: transparent;
     border: 0;
     border-radius: 50%; /* the one round thing on a square site, so the focus ring and disc are circles */
-    /* Lines the 20px icon up with the page edge; the button stays 44px. */
-    margin-right: -12px;
     color: var(--ink);
     cursor: pointer;
   }
